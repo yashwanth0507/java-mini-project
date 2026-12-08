@@ -1,0 +1,8 @@
+
+.vscode/
+out/
+*.class
+.env
+.env.*
+!.env.example
+sql/restaurant_db.sql

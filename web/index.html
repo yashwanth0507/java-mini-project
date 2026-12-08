@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restaurant Billing</title>
+<style>
+:root{--bg:#faf7f2;--panel:#ffffff;--text:#2b2b2b;--muted:#6b7280;--line:#e5ded3;--brand:#c2410c;--brand2:#fb923c;--soft:#ffedd5;--ok:#15803d;--warn:#d97706;--danger:#b91c1c;--shadow:0 6px 24px rgba(0,0,0,.07)}
+[data-theme="dark"]{--bg:#14110f;--panel:#1f1b18;--text:#f3ede6;--muted:#a8a29e;--line:#332e2a;--soft:#3a2418;--ok:#4ade80;--warn:#fbbf24;--shadow:0 6px 24px rgba(0,0,0,.5)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--text);font-size:15px}
+[hidden]{display:none!important}
+button{font-family:inherit;cursor:pointer}
+.muted{color:var(--muted)}
+h2{margin:0;font-size:24px}
+.btn{border:0;border-radius:10px;padding:10px 16px;font-weight:600;background:var(--line);color:var(--text);transition:.15s}
+.btn:hover{filter:brightness(.95);transform:translateY(-1px)}
+.btn.primary{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff}
+.btn.danger{background:var(--danger);color:#fff}
+.btn.ghost{background:transparent;border:1px solid var(--line)}
+.btn.small{padding:6px 12px;font-size:13px}
+.btn.block{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;filter:none}
+input,select{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+input:focus{outline:2px solid var(--brand2);border-color:transparent}
+label{display:block;font-weight:600;font-size:13px;margin-bottom:12px}
+label input{margin-top:6px;font-weight:400}
+
+/* login */
+#login{min-height:100%;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#c2410c,#fb923c,#f59e0b,#c2410c);background-size:300% 300%;animation:bg 14s ease infinite}
+@keyframes bg{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.login-card{width:100%;max-width:380px;background:var(--panel);border-radius:22px;padding:34px 30px;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:rise .6s ease}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.login-card h1{margin:8px 0 2px;font-size:26px}
+.brand-mark{font-size:44px}
+.err{color:var(--danger);min-height:20px;font-size:14px;margin-bottom:10px}
+
+/* app shell */
+.app{display:grid;grid-template-columns:230px 1fr;height:100vh}
+.side{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px 14px}
+.logo{font-size:20px;font-weight:800;padding:6px 10px 18px;color:var(--brand)}
+.nav{display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--text);padding:12px 14px;border-radius:12px;font-size:15px;font-weight:600;margin-bottom:4px;transition:.15s}
+.nav:hover{background:var(--soft)}
+.nav.active{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff}
+.nav-badge{float:right;background:var(--danger);color:#fff;border-radius:99px;min-width:22px;height:22px;font-size:12px;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
+.side-foot{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+.side-foot .row{display:flex;gap:8px}
+.live{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:8px 12px;border-radius:99px;background:var(--soft)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--muted)}
+.live.on .dot{background:var(--ok);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.35}}
+main{overflow:auto;padding:24px 28px}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+
+/* floor */
+.floor-wrap{display:grid;grid-template-columns:1fr 280px;gap:18px;align-items:start}
+.tables{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.table-card{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:16px;cursor:pointer;transition:.2s;box-shadow:var(--shadow)}
+.table-card:hover{transform:translateY(-4px)}
+.table-card.free{border-style:dashed}
+.table-card.busy{border-color:var(--brand);background:linear-gradient(160deg,var(--panel),var(--soft))}
+.table-card.cooking{border-color:var(--warn);background:linear-gradient(160deg,var(--panel),rgba(217,119,6,.12))}
+.table-card.ready{border-color:var(--ok);background:linear-gradient(160deg,var(--panel),rgba(21,128,61,.14));animation:readyPulse 1.6s infinite}
+@keyframes readyPulse{0%,100%{box-shadow:0 0 0 0 rgba(21,128,61,.5)}50%{box-shadow:0 0 0 12px rgba(21,128,61,0)}}
+.t-top{display:flex;justify-content:space-between;align-items:center}
+.t-no{font-size:34px;font-weight:800}
+.chip{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--line)}
+.free .chip{color:var(--ok)}
+.busy .chip{background:var(--brand);color:#fff}
+.chip.cook{background:var(--warn);color:#fff}
+.chip.rdy{background:var(--ok);color:#111}
+.bell{display:inline-block;animation:ring 1s infinite}
+@keyframes ring{0%,100%{transform:rotate(0)}20%{transform:rotate(14deg)}40%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}}
+.table-card.billdue{border-color:#2563eb;background:linear-gradient(160deg,var(--panel),rgba(37,99,235,.12))}
+.chip.due{background:#2563eb;color:#fff}
+.t-amount{margin-top:10px;font-weight:700}
+.t-meta{color:var(--muted);font-size:13px;margin-top:2px}
+.feed-panel{position:sticky;top:0}
+.feed{margin:10px 0 0;padding:0;max-height:62vh;overflow:auto}
+.feed li{list-style:none;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;animation:rise .3s ease}
+.feed .ft{color:var(--muted);font-size:11px}
+
+/* kitchen */
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+.col-k{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;min-height:320px}
+.col-k h3{margin:0 0 12px;display:flex;justify-content:space-between;align-items:center;font-size:17px}
+.ticket{border:2px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px;background:var(--bg);animation:rise .3s ease}
+.ticket.warn{border-color:var(--warn)}
+.ticket.late{border-color:var(--danger);animation:late 1.2s infinite}
+@keyframes late{50%{background:rgba(185,28,28,.14)}}
+.tk-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.tk-time{font-variant-numeric:tabular-nums;font-weight:800}
+.ticket ul{margin:0 0 10px;padding:0;list-style:none}
+.ticket li{padding:3px 0;font-size:16px}
+.row-btns{display:flex;gap:8px}
+.row-btns .btn:first-child{flex:1}
+
+/* tables and lists */
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:12px;border-bottom:1px solid var(--line)}
+td.num,th.num{text-align:right}
+td.act{text-align:right;white-space:nowrap}
+tbody tr.click{cursor:pointer}
+tbody tr.click:hover{background:var(--soft)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.toolbar input{width:auto}
+
+/* modals */
+.modal-back{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px;animation:fade .2s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal{background:var(--panel);border-radius:20px;padding:20px;width:100%;max-width:980px;max-height:92vh;display:flex;flex-direction:column;box-shadow:0 24px 70px rgba(0,0,0,.4);animation:rise .25s ease}
+.modal.small{max-width:420px}
+.modal.mid{max-width:560px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.modal-head h3{margin:0;font-size:22px}
+.x-btn{border:0;background:var(--line);color:var(--text);width:34px;height:34px;border-radius:50%;font-size:16px}
+.order-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;min-height:0;flex:1}
+.col{display:flex;flex-direction:column;min-height:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip-btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:6px 14px;border-radius:99px;font-size:13px;font-weight:600}
+.chip-btn.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.dishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;overflow:auto;padding:4px}
+.dish{position:relative;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:2px;color:var(--text);transition:.15s}
+.dish:hover{border-color:var(--brand);transform:translateY(-2px)}
+.dish:active{transform:scale(.97)}
+.d-name{font-weight:700}
+.d-cat{font-size:12px;color:var(--muted)}
+.d-price{margin-top:6px;font-weight:700;color:var(--brand)}
+.badge{position:absolute;top:8px;right:8px;background:var(--brand);color:#fff;border-radius:99px;min-width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;padding:0 6px}
+.lines{flex:1;overflow:auto;min-height:120px}
+.line{display:grid;grid-template-columns:1fr auto 86px 28px;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.l-name{font-weight:600}
+.l-amt{text-align:right;font-weight:700}
+.stepper{display:flex;align-items:center;gap:8px}
+.stepper button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-weight:700}
+.stepper span{min-width:20px;text-align:center;font-weight:700}
+.x{border:0;background:transparent;color:var(--muted);font-size:15px}
+.x:hover{color:var(--danger)}
+.empty{text-align:center;color:var(--muted);padding:34px 8px}
+.totals{border-top:2px solid var(--line);padding-top:10px;margin-top:6px}
+.tr{display:flex;justify-content:space-between;padding:3px 0}
+.tr.big{font-size:22px;font-weight:800;color:var(--brand);padding-top:8px}
+.actions{display:flex;gap:10px;margin-top:12px}
+.actions .btn{flex:1}
+.paper{background:#fffdf7;color:#222;border:1px dashed #cfc7b8;border-radius:6px;padding:16px;overflow:auto;box-shadow:inset 0 0 30px rgba(0,0,0,.04)}
+.paper pre{margin:0;font-family:Consolas,"Courier New",monospace;font-size:13px;line-height:1.45}
+
+/* admin billing: read-only copy of the cashier's order */
+.billing .modal{max-width:560px;overflow:auto}
+.billing .order-grid{grid-template-columns:1fr}
+.billing .pick,.billing .stepper button,.billing .x,.billing #clearBtn{display:none}
+.billing .line{grid-template-columns:1fr auto 110px}
+.billing .stepper span::before{content:"\00d7 "}
+
+/* dashboard */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-bottom:16px}
+.stat .s-title{color:var(--muted);font-size:13px;font-weight:600}
+.stat .s-val{font-size:30px;font-weight:800;color:var(--brand);margin-top:4px}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+canvas{width:100%;height:240px;display:block}
+.best{margin:12px 0}
+.b-top{display:flex;justify-content:space-between;font-weight:600;margin-bottom:6px;gap:10px}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2));border-radius:99px;transition:width .8s}
+
+/* toasts */
+#toasts{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:8px;z-index:99}
+.toast{background:#1f2937;color:#fff;padding:12px 18px;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.3);animation:rise .25s ease;transition:.4s;max-width:320px}
+.toast.good{background:var(--ok);color:#06210f}
+.toast.bad{background:var(--danger)}
+.toast.out{opacity:0;transform:translateY(10px)}
+
+@media (max-width:1100px){.floor-wrap{grid-template-columns:1fr}.feed-panel{position:static}.board{grid-template-columns:1fr}}
+@media (max-width:900px){
+  .app{grid-template-columns:1fr;grid-template-rows:auto 1fr;height:auto;min-height:100vh}
+  .side{flex-direction:row;flex-wrap:wrap;align-items:center;padding:10px;border-right:0;border-bottom:1px solid var(--line)}
+  .logo{padding:6px 10px}
+  .side nav{display:flex;flex-wrap:wrap}
+  .nav{width:auto;margin:0 4px 0 0;padding:8px 12px}
+  .side-foot{margin:0 0 0 auto;flex-direction:row;align-items:center}
+  main{padding:16px}
+  .order-grid,.charts{grid-template-columns:1fr}
+  .modal{max-height:96vh;overflow:auto}
+}
+@media print{
+  body *{visibility:hidden}
+  #receiptPaper,#receiptPaper *{visibility:visible}
+  #receiptPaper{position:absolute;left:0;top:0;width:100%;border:0;box-shadow:none}
+}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <form id="loginForm" class="login-card">
+    <div class="brand-mark">&#127869;</div>
+    <h1>Restaurant Billing</h1>
+    <p class="muted" style="margin:0 0 22px">Sign in to open the floor</p>
+    <label>Username<input id="lUser" autocomplete="username" required></label>
+    <label>Password<input id="lPass" type="password" autocomplete="current-password" required></label>
+    <div id="lErr" class="err"></div>
+    <button class="btn primary block" type="submit">Sign in</button>
+  </form>
+</div>
+
+<div id="app" class="app" hidden>
+  <aside class="side">
+    <div class="logo">&#127869; Billing</div>
+    <nav>
+      <button class="nav active" data-view="floor">&#127869; Tables</button>
+      <button class="nav" data-view="kitchen">&#128293; Kitchen <span id="kBadge" class="nav-badge" hidden>0</span></button>
+      <button class="nav admin-only" data-view="menu">&#128203; Menu</button>
+      <button class="nav" data-view="history">&#129534; History</button>
+      <button class="nav admin-only" data-view="dash">&#128200; Dashboard</button>
+    </nav>
+    <div class="side-foot">
+      <div id="liveBadge" class="live"><span class="dot"></span><span id="liveText">Connecting...</span></div>
+      <div id="who" class="muted"></div>
+      <div class="row">
+        <button id="soundBtn" class="btn ghost small" title="Sound on or off">&#128276;</button>
+        <button id="themeBtn" class="btn ghost small" title="Switch theme">&#127769;</button>
+        <button id="logoutBtn" class="btn ghost small">Logout</button>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <!-- Floor -->
+    <section id="view-floor" class="view">
+      <div class="head">
+        <div><h2>Floor</h2><div id="floorStats" class="muted"></div></div>
+        <div id="clock" class="muted"></div>
+      </div>
+      <div class="floor-wrap">
+        <div id="tables" class="tables"></div>
+        <aside class="panel feed-panel"><b>Live activity</b><ul id="feed" class="feed"></ul></aside>
+      </div>
+    </section>
+
+    <!-- Kitchen display -->
+    <section id="view-kitchen" class="view" hidden>
+      <div class="head">
+        <div><h2>Kitchen display</h2><div class="muted">New tickets appear here live, with a sound</div></div>
+        <button id="fsBtn" class="btn ghost">Full screen</button>
+      </div>
+      <div id="board" class="board"></div>
+    </section>
+
+    <!-- Menu management -->
+    <section id="view-menu" class="view" hidden>
+      <div class="head">
+        <div><h2>Menu</h2><div class="muted">Changes appear on every device instantly</div></div>
+        <button id="addItemBtn" class="btn primary">+ Add item</button>
+      </div>
+      <div class="panel">
+        <table>
+          <thead><tr><th>ID</th><th>Name</th><th>Category</th><th class="num">Price</th><th></th></tr></thead>
+          <tbody id="menuRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- History -->
+    <section id="view-history" class="view" hidden>
+      <div class="head"><div><h2>Bill history</h2><div id="histSummary" class="muted"></div></div></div>
+      <div class="toolbar">
+        <input id="histDate" type="date" style="max-width:190px">
+        <button id="histBtn" class="btn primary">Show bills</button>
+        <span style="width:18px"></span>
+        <input id="billNo" placeholder="Bill number" inputmode="numeric" style="max-width:150px">
+        <button id="findBtn" class="btn">Find bill</button>
+      </div>
+      <div class="panel">
+        <table>
+          <thead><tr><th>Bill</th><th>Table</th><th>Time</th><th class="num">Total</th></tr></thead>
+          <tbody id="histRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="view-dash" class="view" hidden>
+      <div class="head"><div><h2>Live dashboard</h2><div id="dashDate" class="muted"></div></div></div>
+      <div class="stats">
+        <div class="panel stat"><div class="s-title">Bills today</div><div id="sBills" class="s-val">0</div></div>
+        <div class="panel stat"><div class="s-title">Sales today</div><div id="sSales" class="s-val">0</div></div>
+        <div class="panel stat"><div class="s-title">Discounts given</div><div id="sDisc" class="s-val">0</div></div>
+        <div class="panel stat"><div class="s-title">GST collected</div><div id="sGst" class="s-val">0</div></div>
+      </div>
+      <div class="charts">
+        <div class="panel"><b>Sales by hour (Rs.)</b><canvas id="hourChart"></canvas></div>
+        <div class="panel"><b>Last 7 days (Rs.)</b><canvas id="weekChart"></canvas></div>
+      </div>
+      <div class="panel"><b>Best-selling items</b><div id="bestList"></div></div>
+    </section>
+  </main>
+</div>
+
+<!-- Order modal -->
+<div id="orderModal" class="modal-back" hidden>
+  <div class="modal">
+    <div class="modal-head"><h3 id="orderTitle">Table</h3><button class="x-btn" data-close>&#10005;</button></div>
+    <div class="order-grid">
+      <div class="col pick">
+        <input id="dishSearch" placeholder="Search dishes...">
+        <div id="chips" class="chips"></div>
+        <div id="dishes" class="dishes"></div>
+      </div>
+      <div class="col">
+        <b id="orderHeading">Current order</b>
+        <div id="orderLines" class="lines"></div>
+        <div class="totals">
+          <div class="tr"><span>Subtotal</span><span id="tSub">0.00</span></div>
+          <div class="tr" id="rowDisc"><span>Discount (10% above Rs. 1000)</span><span id="tDisc">0.00</span></div>
+          <div class="tr"><span>GST (18%)</span><span id="tGst">0.00</span></div>
+          <div class="tr big"><span>Total</span><span id="tTotal">0.00</span></div>
+        </div>
+        <div class="actions">
+          <button id="clearBtn" class="btn">Clear</button>
+          <button id="sendBtn" class="btn">&#128293; Send to kitchen</button>
+          <button id="genBtn" class="btn primary">Generate bill</button>
+        </div>
+        <p id="billHint" class="muted" style="margin:8px 0 0;font-size:13px" hidden>Send the order to the kitchen. The admin generates the bill after it is served.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Receipt / order copy modal -->
+<div id="billModal" class="modal-back" hidden>
+  <div class="modal small">
+    <div class="modal-head"><h3 id="receiptTitle">Bill</h3><button class="x-btn" data-close>&#10005;</button></div>
+    <div id="receiptPaper" class="paper"><pre id="receiptText"></pre></div>
+    <div class="actions">
+      <button id="printBtn" class="btn primary">Print</button>
+      <button id="dlBtn" class="btn">Download</button>
+    </div>
+  </div>
+</div>
+
+<!-- Item modal -->
+<div id="itemModal" class="modal-back" hidden>
+  <div class="modal mid">
+    <div class="modal-head"><h3 id="itemTitle">Add item</h3><button class="x-btn" data-close>&#10005;</button></div>
+    <input id="iId" type="hidden">
+    <label>Name<input id="iName" maxlength="100"></label>
+    <label>Category<input id="iCat" list="catList" maxlength="50"></label>
+    <datalist id="catList"></datalist>
+    <label>Price (Rs.)<input id="iPrice" type="number" min="0" step="0.5"></label>
+    <div class="actions"><button id="saveItemBtn" class="btn primary">Save</button></div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+
+<script>
+(() => {
+'use strict';
+
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const money = n => 'Rs. ' + Number(n).toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const run = p => p.catch(e => toast(e.message, 'bad'));
+const todayStr = () => {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+};
+
+let session = null;
+try { session = JSON.parse(sessionStorage.getItem('session')); } catch (e) { session = null; }
+let menu = [];
+let order = {items: [], subtotal: 0, discount: 0, tax: 0, total: 0};
+let kitchen = [];
+let view = 'floor';
+let tableNo = null;
+let activeCat = 'All';
+let currentDoc = null;
+let es = null;
+let charts = null;
+const feed = [];
+
+// ---------- API ----------
+async function api(path, params) {
+  const opts = {method: params ? 'POST' : 'GET', headers: {}};
+  if (session) opts.headers['Authorization'] = 'Bearer ' + session.token;
+  if (params) {
+    opts.headers['Content-Type'] = 'application/x-www-form-urlencoded';
+    opts.body = new URLSearchParams(params).toString();
+  }
+  const res = await fetch(path, opts);
+  const data = await res.json().catch(() => ({}));
+  if (res.status === 401 && session) {
+    logout(true);
+    throw new Error(data.error || 'Session expired');
+  }
+  if (!res.ok) throw new Error(data.error || 'Request failed');
+  return data;
+}
+
+function toast(msg, kind) {
+  const t = document.createElement('div');
+  t.className = 'toast ' + (kind || '');
+  t.textContent = msg;
+  $('#toasts').appendChild(t);
+  setTimeout(() => t.classList.add('out'), 3800);
+  setTimeout(() => t.remove(), 4300);
+}
+
+// ---------- sound ----------
+let audioCtx = null;
+let soundOn = true;
+try { soundOn = localStorage.getItem('sound') !== 'off'; } catch (e) { /* ignore */ }
+function initAudio() {
+  if (!audioCtx) {
+    try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { audioCtx = null; }
+  }
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+}
+document.addEventListener('click', initAudio);
+function chime(kind) {
+  if (!soundOn || !audioCtx) return;
+  const notes = kind === 'ready' ? [660, 880, 1100] : [880, 660];
+  notes.forEach((f, i) => {
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    const t = audioCtx.currentTime + i * 0.18;
+    o.type = 'sine';
+    o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.25, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
+    o.connect(g);
+    g.connect(audioCtx.destination);
+    o.start(t);
+    o.stop(t + 0.32);
+  });
+}
+function paintSound() { $('#soundBtn').innerHTML = soundOn ? '&#128276;' : '&#128277;'; }
+$('#soundBtn').addEventListener('click', () => {
+  soundOn = !soundOn;
+  try { localStorage.setItem('sound', soundOn ? 'on' : 'off'); } catch (e) { /* ignore */ }
+  paintSound();
+  if (soundOn) chime('new');
+});
+
+// ---------- theme and clock ----------
+function applyTheme(t) {
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem('theme', t); } catch (e) { /* ignore */ }
+  $('#themeBtn').innerHTML = t === 'dark' ? '&#9728;&#65039;' : '&#127769;';
+  if (view === 'dash' && charts) drawCharts(1);
+}
+$('#themeBtn').addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+setInterval(() => {
+  $('#clock').textContent = new Date().toLocaleString('en-IN', {weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'});
+}, 1000);
+
+// ---------- login / logout ----------
+$('#loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  $('#lErr').textContent = '';
+  try {
+    const r = await api('/api/login', {username: $('#lUser').value, password: $('#lPass').value});
+    session = r;
+    sessionStorage.setItem('session', JSON.stringify(r));
+    $('#lPass').value = '';
+    await startApp();
+  } catch (err) {
+    $('#lErr').textContent = err.message;
+  }
+});
+
+function logout(expired) {
+  if (session) fetch('/api/logout', {method: 'POST', headers: {'Authorization': 'Bearer ' + session.token}}).catch(() => {});
+  if (es) { es.close(); es = null; }
+  session = null;
+  sessionStorage.removeItem('session');
+  $('#app').hidden = true;
+  $('#login').hidden = false;
+  $$('.modal-back').forEach(m => { m.hidden = true; });
+  $('#lErr').textContent = expired ? 'Session expired. Please sign in again.' : '';
+}
+$('#logoutBtn').addEventListener('click', () => logout(false));
+
+async function startApp() {
+  await loadMenu();
+  await loadKitchen();
+  $('#login').hidden = true;
+  $('#app').hidden = false;
+  $('#who').textContent = session.username + ' \u00b7 ' + session.role;
+  const kitchenOnly = session.role === 'KITCHEN';
+  $('#genBtn').hidden = session.role !== 'ADMIN';
+  $('#billHint').hidden = session.role === 'ADMIN';
+  $('#sendBtn').hidden = session.role !== 'CASHIER';
+  $('#sendBtn').classList.add('primary');
+  const billing = session.role === 'ADMIN';
+  $('#orderModal').classList.toggle('billing', billing);
+  $('#orderHeading').textContent = billing ? 'Order copy from cashier' : 'Current order';
+  $$('.nav').forEach(n => {
+    const adminOnly = n.classList.contains('admin-only');
+    n.hidden = kitchenOnly ? n.dataset.view !== 'kitchen' : (adminOnly && session.role !== 'ADMIN');
+  });
+  renderFeed();
+  showView(kitchenOnly ? 'kitchen' : 'floor');
+  connectLive();
+}
+
+// ---------- navigation ----------
+function showView(name) {
+  view = name;
+  $$('.view').forEach(v => { v.hidden = v.id !== 'view-' + name; });
+  $$('.nav').forEach(n => n.classList.toggle('active', n.dataset.view === name));
+  if (name === 'floor') run(loadTables());
+  if (name === 'kitchen') run(loadKitchen());
+  if (name === 'menu') renderMenuView();
+  if (name === 'history') run(loadHistory());
+  if (name === 'dash') run(loadDashboard());
+}
+$$('.nav').forEach(n => n.addEventListener('click', () => showView(n.dataset.view)));
+
+// ---------- modals ----------
+$$('.modal-back').forEach(m => m.addEventListener('click', e => {
+  if (e.target === m || e.target.closest('[data-close]')) closeModal(m);
+}));
+function closeModal(m) {
+  m.hidden = true;
+  if (m.id === 'orderModal') { tableNo = null; run(loadTables()); }
+}
+
+// ---------- live updates (Server-Sent Events) ----------
+function setLive(on, text) {
+  $('#liveBadge').classList.toggle('on', on);
+  $('#liveText').textContent = text;
+}
+function connectLive() {
+  if (es) es.close();
+  es = new EventSource('/api/events?token=' + encodeURIComponent(session.token));
+  es.onopen = () => setLive(true, 'Live');
+  es.onerror = () => setLive(false, 'Reconnecting...');
+  es.addEventListener('change', ev => {
+    let d = {};
+    try { d = JSON.parse(ev.data); } catch (e) { /* ignore */ }
+    onLive(d);
+  });
+}
+function onLive(d) {
+  if (d.clients) setLive(true, 'Live \u00b7 ' + d.clients + (d.clients === 1 ? ' device' : ' devices'));
+  if (d.message) addFeed(d.message);
+  if (d.kind === 'ready') {
+    chime('ready');
+    toast('\uD83D\uDD14 ' + d.message, 'good');
+  }
+  if (d.kind === 'served' && session.role === 'ADMIN') {
+    chime('new');
+    toast('\uD83D\uDCB3 ' + d.message + ' - ready to bill', 'good');
+  }
+  if (d.kind === 'new' && (session.role === 'KITCHEN' || view === 'kitchen')) {
+    chime('new');
+    toast('\uD83D\uDD25 ' + d.message);
+  }
+  if (d.type === 'tables' && session.role !== 'KITCHEN') {
+    if (view === 'floor') run(loadTables());
+    if (!$('#orderModal').hidden) run(refreshOrder());
+  }
+  if (d.type === 'kitchen') run(loadKitchen());
+  if (d.type === 'menu') {
+    run(loadMenu().then(() => {
+      if (view === 'menu') renderMenuView();
+      if (!$('#orderModal').hidden) renderPicker();
+    }));
+  }
+  if (d.type === 'bills') {
+    if (view === 'history') run(loadHistory());
+    if (view === 'dash') run(loadDashboard());
+  }
+}
+
+// ---------- activity feed ----------
+function addFeed(msg) {
+  const t = new Date().toLocaleTimeString('en-IN', {hour: '2-digit', minute: '2-digit', second: '2-digit'});
+  feed.unshift({t: t, msg: msg});
+  if (feed.length > 40) feed.pop();
+  renderFeed();
+}
+function renderFeed() {
+  $('#feed').innerHTML = feed.length
+    ? feed.map(f => `<li><div class="ft">${esc(f.t)}</div>${esc(f.msg)}</li>`).join('')
+    : '<li class="muted">Actions from every device appear here live.</li>';
+}
+
+// ---------- floor ----------
+async function loadTables() {
+  const rows = await api('/api/tables');
+  let ready = 0, used = 0, running = 0, due = 0;
+  rows.forEach(r => {
+    if (r.ready > 0) ready++;
+    if (r.toBill) due++;
+    if (r.occupied || r.cooking > 0 || r.ready > 0) used++;
+    running += r.total;
+  });
+  $('#floorStats').textContent = used + ' occupied \u00b7 ' + (rows.length - used) + ' free \u00b7 ' + ready + ' ready to serve \u00b7 ' + due + ' to bill \u00b7 running ' + money(running);
+  $('#tables').innerHTML = rows.map(r => {
+    const state = r.ready > 0 ? 'ready' : (r.cooking > 0 ? 'cooking' : (r.toBill ? 'billdue' : (r.occupied ? 'busy' : 'free')));
+    const chip = {ready: '<span class="chip rdy"><span class="bell">&#128276;</span> Ready</span>',
+      cooking: '<span class="chip cook">Cooking</span>',
+      billdue: '<span class="chip due">Bill due</span>',
+      busy: '<span class="chip">Ordering</span>',
+      free: '<span class="chip">Free</span>'}[state];
+    const amount = r.occupied ? money(r.total) : (state === 'free' ? (session.role === 'ADMIN' ? 'No order yet' : 'Tap to start an order') : 'Serve now');
+    const meta = r.occupied ? r.items + (r.items === 1 ? ' item' : ' items') + ' \u00b7 ' + r.mins + ' min' : '&nbsp;';
+    return `<div class="table-card ${state}" data-no="${r.no}">
+      <div class="t-top"><span class="t-no">${r.no}</span>${chip}</div>
+      <div class="t-amount">${amount}</div>
+      <div class="t-meta">${meta}</div>
+    </div>`;
+  }).join('');
+}
+$('#tables').addEventListener('click', e => {
+  const c = e.target.closest('.table-card');
+  if (c) run(openTable(Number(c.dataset.no)));
+});
+setInterval(() => {
+  if (session && view === 'floor' && $('#orderModal').hidden) loadTables().catch(() => {});
+}, 30000);
+
+// ---------- kitchen display ----------
+async function loadKitchen() {
+  const list = await api('/api/kitchen');
+  kitchen = list.map(t => Object.assign({}, t, {created: Date.now() - t.secs * 1000}));
+  renderKitchen();
+}
+function renderKitchen() {
+  const cols = [['NEW', 'New orders', 'Start cooking'], ['PREPARING', 'Cooking', 'Mark ready'], ['READY', 'Ready to serve', 'Served']];
+  $('#board').innerHTML = cols.map(([st, title, btn]) => {
+    const list = kitchen.filter(t => t.status === st);
+    const cards = list.length ? list.map(t => `
+      <div class="ticket" data-created="${t.created}" data-status="${t.status}">
+        <div class="tk-head"><b>Table ${t.table}</b><span class="muted">#${t.id}</span><span class="tk-time">00:00</span></div>
+        <ul>${t.items.map(i => `<li><b>${i.qty}&times;</b> ${esc(i.name)}</li>`).join('')}</ul>
+        <div class="row-btns">
+          <button class="btn primary small" data-act="next" data-id="${t.id}">${btn}</button>
+          <button class="btn small" data-act="copy" data-id="${t.id}">Order copy</button>
+        </div>
+      </div>`).join('') : '<p class="muted">Nothing here</p>';
+    return `<div class="col-k"><h3><span>${title}</span><span class="chip">${list.length}</span></h3>${cards}</div>`;
+  }).join('');
+  tickTickets();
+  const badge = $('#kBadge');
+  badge.hidden = kitchen.length === 0;
+  badge.textContent = kitchen.length;
+}
+function tickTickets() {
+  $$('.ticket').forEach(el => {
+    const secs = Math.max(0, Math.floor((Date.now() - Number(el.dataset.created)) / 1000));
+    el.querySelector('.tk-time').textContent = String(Math.floor(secs / 60)).padStart(2, '0') + ':' + String(secs % 60).padStart(2, '0');
+    const waiting = el.dataset.status !== 'READY';
+    el.classList.toggle('warn', waiting && secs >= 300 && secs < 600);
+    el.classList.toggle('late', waiting && secs >= 600);
+  });
+}
+setInterval(() => { if (view === 'kitchen') tickTickets(); }, 1000);
+$('#board').addEventListener('click', e => {
+  const b = e.target.closest('button[data-act]');
+  if (!b) return;
+  const id = Number(b.dataset.id);
+  const t = kitchen.find(x => x.id === id);
+  if (!t) return;
+  if (b.dataset.act === 'copy') {
+    showDoc({title: 'Order copy #' + t.id, text: t.text, file: 'order_copy_' + t.id + '.txt'});
+    return;
+  }
+  const next = {NEW: 'PREPARING', PREPARING: 'READY', READY: 'SERVED'}[t.status];
+  run(api('/api/kitchen/status', {id: id, status: next}).then(loadKitchen));
+});
+$('#fsBtn').addEventListener('click', () => {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen().catch(() => {});
+});
+
+// ---------- order modal ----------
+async function loadMenu() {
+  menu = await api('/api/menu');
+  $('#catList').innerHTML = [...new Set(menu.map(m => m.category))].map(c => `<option value="${esc(c)}">`).join('');
+}
+async function openTable(no) {
+  tableNo = no;
+  activeCat = 'All';
+  $('#dishSearch').value = '';
+  $('#orderTitle').textContent = 'Table ' + no;
+  await refreshOrder();
+  $('#orderModal').hidden = false;
+}
+async function refreshOrder() {
+  if (tableNo === null) return;
+  order = await api('/api/table?no=' + tableNo);
+  renderOrder();
+  renderPicker();
+}
+function renderPicker() {
+  const q = $('#dishSearch').value.trim().toLowerCase();
+  const cats = ['All', ...new Set(menu.map(m => m.category))];
+  $('#chips').innerHTML = cats.map(c => `<button class="chip-btn ${c === activeCat ? 'on' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
+  const inOrder = {};
+  order.items.forEach(i => { inOrder[i.id] = i.qty; });
+  const list = menu.filter(m => (activeCat === 'All' || m.category === activeCat) && (!q || m.name.toLowerCase().includes(q)));
+  $('#dishes').innerHTML = list.length ? list.map(m => `
+    <button class="dish" data-id="${m.id}">
+      ${inOrder[m.id] ? '<span class="badge">' + inOrder[m.id] + '</span>' : ''}
+      <span class="d-name">${esc(m.name)}</span><span class="d-cat">${esc(m.category)}</span>
+      <span class="d-price">${money(m.price)}</span>
+    </button>`).join('') : '<p class="muted">No dishes found.</p>';
+}
+function renderOrder() {
+  $('#orderLines').innerHTML = order.items.length ? order.items.map(i => `
+    <div class="line">
+      <div><div class="l-name">${esc(i.name)}</div><div class="muted">${money(i.price)} each</div></div>
+      <div class="stepper"><button data-act="dec" data-id="${i.id}">&minus;</button><span>${i.qty}</span><button data-act="inc" data-id="${i.id}">+</button></div>
+      <div class="l-amt">${money(i.amount)}</div>
+      <button class="x" data-act="del" data-id="${i.id}" title="Remove">&#10005;</button>
+    </div>`).join('') : '<div class="empty">' + (session.role === 'ADMIN' ? 'The cashier has not taken an order for this table yet.' : 'No items yet.<br>Tap a dish on the left to add it.') + '</div>';
+  $('#tSub').textContent = money(order.subtotal);
+  $('#rowDisc').hidden = !(order.discount > 0);
+  $('#tDisc').textContent = '-' + money(order.discount);
+  $('#tGst').textContent = money(order.tax);
+  $('#tTotal').textContent = money(order.total);
+  const empty = order.items.length === 0;
+  $('#genBtn').disabled = empty || !order.served;
+  if (session.role === 'ADMIN') {
+    $('#billHint').textContent = 'You can generate the bill after the whole order is served.';
+    $('#billHint').hidden = empty || order.served;
+  } else {
+    $('#billHint').textContent = 'Send the order to the kitchen. The admin generates the bill after it is served.';
+  }
+  $('#clearBtn').disabled = empty;
+  $('#sendBtn').disabled = empty;
+}
+$('#dishSearch').addEventListener('input', renderPicker);
+$('#chips').addEventListener('click', e => {
+  const b = e.target.closest('.chip-btn');
+  if (b) { activeCat = b.dataset.cat; renderPicker(); }
+});
+$('#dishes').addEventListener('click', e => {
+  const d = e.target.closest('.dish');
+  if (d) run(changeOrder('/api/order/add', {no: tableNo, id: d.dataset.id, qty: 1}));
+});
+$('#orderLines').addEventListener('click', e => {
+  const b = e.target.closest('button[data-act]');
+  if (!b) return;
+  const id = Number(b.dataset.id);
+  const line = order.items.find(i => i.id === id);
+  if (!line) return;
+  let qty = line.qty;
+  if (b.dataset.act === 'inc') qty++;
+  if (b.dataset.act === 'dec') qty--;
+  if (b.dataset.act === 'del') qty = 0;
+  run(changeOrder('/api/order/set', {no: tableNo, id: id, qty: qty}));
+});
+async function changeOrder(path, params) {
+  order = await api(path, params);
+  renderOrder();
+  renderPicker();
+}
+$('#clearBtn').addEventListener('click', () => {
+  if (confirm('Clear the whole order for table ' + tableNo + '?')) run(changeOrder('/api/order/clear', {no: tableNo}));
+});
+$('#sendBtn').addEventListener('click', () => run((async () => {
+  const t = await api('/api/kitchen/send', {no: tableNo});
+  toast('Sent to the kitchen (ticket #' + t.id + ')', 'good');
+})()));
+$('#genBtn').addEventListener('click', () => run((async () => {
+  const bill = await api('/api/bill/generate', {no: tableNo});
+  $('#orderModal').hidden = true;
+  tableNo = null;
+  toast('Bill #' + bill.id + ' generated', 'good');
+  showDoc({title: 'Bill #' + bill.id, text: bill.text, file: 'bill_' + bill.id + '.txt'});
+  if (view === 'floor') loadTables().catch(() => {});
+})()));
+
+// ---------- receipt / order copy ----------
+function showDoc(doc) {
+  currentDoc = doc;
+  $('#receiptTitle').textContent = doc.title;
+  $('#receiptText').textContent = doc.text;
+  $('#billModal').hidden = false;
+}
+$('#printBtn').addEventListener('click', () => window.print());
+$('#dlBtn').addEventListener('click', () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([currentDoc.text], {type: 'text/plain'}));
+  a.download = currentDoc.file;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+});
+
+// ---------- menu management ----------
+function renderMenuView() {
+  $('#menuRows').innerHTML = menu.map(m => `
+    <tr><td>${m.id}</td><td>${esc(m.name)}</td><td>${esc(m.category)}</td><td class="num">${money(m.price)}</td>
+    <td class="act"><button class="btn small" data-act="edit" data-id="${m.id}">Edit</button>
+    <button class="btn small danger" data-act="del" data-id="${m.id}">Delete</button></td></tr>`).join('');
+}
+$('#addItemBtn').addEventListener('click', () => openItemModal(null));
+function openItemModal(item) {
+  $('#itemTitle').textContent = item ? 'Edit item' : 'Add item';
+  $('#iId').value = item ? item.id : '';
+  $('#iName').value = item ? item.name : '';
+  $('#iCat').value = item ? item.category : '';
+  $('#iPrice').value = item ? item.price : '';
+  $('#itemModal').hidden = false;
+  $('#iName').focus();
+}
+$('#menuRows').addEventListener('click', e => {
+  const b = e.target.closest('button[data-act]');
+  if (!b) return;
+  const item = menu.find(m => m.id === Number(b.dataset.id));
+  if (!item) return;
+  if (b.dataset.act === 'edit') openItemModal(item);
+  if (b.dataset.act === 'del' && confirm('Delete "' + item.name + '"?')) {
+    run(api('/api/menu/delete', {id: item.id}).then(() => { toast('Item deleted', 'good'); return loadMenu(); }).then(renderMenuView));
+  }
+});
+$('#saveItemBtn').addEventListener('click', () => run((async () => {
+  const id = $('#iId').value;
+  const params = {name: $('#iName').value, category: $('#iCat').value, price: $('#iPrice').value};
+  if (id) params.id = id;
+  await api(id ? '/api/menu/update' : '/api/menu/add', params);
+  $('#itemModal').hidden = true;
+  toast(id ? 'Item updated' : 'Item added', 'good');
+  await loadMenu();
+  renderMenuView();
+})()));
+
+// ---------- history ----------
+async function loadHistory() {
+  const date = $('#histDate').value || todayStr();
+  const r = await api('/api/bills?date=' + encodeURIComponent(date));
+  $('#histSummary').textContent = r.bills.length + ' bill(s) on ' + r.date + ' \u00b7 ' + money(r.total);
+  $('#histRows').innerHTML = r.bills.length ? r.bills.map(b => `
+    <tr class="click" data-id="${b.id}"><td>#${b.id}</td><td>Table ${b.table}</td><td>${esc(b.time)}</td><td class="num">${money(b.total)}</td></tr>`).join('')
+    : '<tr><td colspan="4" class="muted">No bills on this date.</td></tr>';
+}
+$('#histBtn').addEventListener('click', () => run(loadHistory()));
+$('#histRows').addEventListener('click', e => {
+  const r = e.target.closest('tr[data-id]');
+  if (r) run(viewBill(r.dataset.id));
+});
+$('#findBtn').addEventListener('click', () => {
+  const id = $('#billNo').value.trim();
+  if (!/^\d+$/.test(id)) { toast('Enter a valid bill number', 'bad'); return; }
+  run(viewBill(id));
+});
+async function viewBill(id) {
+  const bill = await api('/api/bill/view?id=' + id);
+  showDoc({title: 'Bill #' + bill.id, text: bill.text, file: 'bill_' + bill.id + '.txt'});
+}
+
+// ---------- dashboard ----------
+function countUp(el, target, fmt) {
+  const from = Number(el.dataset.v || 0);
+  el.dataset.v = target;
+  const start = performance.now();
+  const step = t => {
+    const p = Math.min(1, (t - start) / 800);
+    el.textContent = fmt(from + (target - from) * (1 - Math.pow(1 - p, 3)));
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+async function loadDashboard() {
+  const d = await api('/api/dashboard');
+  $('#dashDate').textContent = 'Today, ' + d.date + ' \u00b7 updates automatically';
+  countUp($('#sBills'), d.bills, v => String(Math.round(v)));
+  countUp($('#sSales'), d.sales, money);
+  countUp($('#sDisc'), d.discount, money);
+  countUp($('#sGst'), d.gst, money);
+
+  const maxQ = Math.max(1, ...d.best.map(b => b.qty));
+  $('#bestList').innerHTML = d.best.length ? d.best.map((b, i) => `
+    <div class="best"><div class="b-top"><span>${i + 1}. ${esc(b.name)}</span><span class="muted">${b.qty} sold \u00b7 ${money(b.revenue)}</span></div>
+    <div class="bar"><i style="width:${(b.qty / maxQ) * 100}%"></i></div></div>`).join('') : '<p class="muted">No sales yet.</p>';
+
+  charts = {
+    hour: {labels: d.hourly.map((v, h) => (h % 3 === 0 ? String(h) + 'h' : '')), values: d.hourly},
+    week: {labels: d.week.map(w => new Date(w.date + 'T00:00:00').toLocaleDateString('en-IN', {weekday: 'short'})), values: d.week.map(w => w.total)}
+  };
+  animateCharts();
+}
+function animateCharts() {
+  const start = performance.now();
+  const step = t => {
+    const p = Math.min(1, (t - start) / 800);
+    drawCharts(1 - Math.pow(1 - p, 3));
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function drawCharts(p) {
+  if (!charts) return;
+  drawBars($('#hourChart'), charts.hour.labels, charts.hour.values, p);
+  drawBars($('#weekChart'), charts.week.labels, charts.week.values, p);
+}
+function drawBars(canvas, labels, values, p) {
+  const dpr = window.devicePixelRatio || 1;
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  if (!w || !h) return;
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+  const css = getComputedStyle(document.documentElement);
+  const brand = css.getPropertyValue('--brand').trim();
+  const muted = css.getPropertyValue('--muted').trim();
+  const line = css.getPropertyValue('--line').trim();
+  const L = 54, R = 10, T = 12, B = 26;
+  const max = Math.max(1, ...values) * 1.15;
+  ctx.font = '12px "Segoe UI", system-ui, sans-serif';
+  ctx.textBaseline = 'middle';
+  ctx.lineWidth = 1;
+  for (let i = 0; i <= 4; i++) {
+    const y = T + (h - T - B) * (1 - i / 4);
+    ctx.strokeStyle = line;
+    ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(w - R, y); ctx.stroke();
+    ctx.fillStyle = muted;
+    ctx.textAlign = 'right';
+    ctx.fillText(Math.round(max * i / 4).toLocaleString('en-IN'), L - 6, y);
+  }
+  const slot = (w - L - R) / values.length;
+  const bw = Math.min(40, slot * 0.62);
+  ctx.textAlign = 'center';
+  values.forEach((v, i) => {
+    const bh = (h - T - B) * (v / max) * p;
+    const x = L + slot * i + (slot - bw) / 2;
+    const y = h - B - bh;
+    const g = ctx.createLinearGradient(0, y, 0, h - B);
+    g.addColorStop(0, '#fb923c');
+    g.addColorStop(1, brand);
+    ctx.fillStyle = g;
+    ctx.fillRect(x, y, bw, bh);
+    ctx.fillStyle = muted;
+    if (labels[i]) ctx.fillText(labels[i], x + bw / 2, h - B + 14);
+  });
+}
+window.addEventListener('resize', () => { if (view === 'dash') drawCharts(1); });
+
+// ---------- start ----------
+let savedTheme = 'light';
+try { savedTheme = localStorage.getItem('theme') || 'light'; } catch (e) { /* ignore */ }
+applyTheme(savedTheme);
+paintSound();
+$('#histDate').value = todayStr();
+if (session) startApp().catch(() => logout(false));
+})();
+</script>
+</body>
+</html>
