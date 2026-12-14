@@ -216,6 +216,12 @@ thead th{font-size:9px;letter-spacing:.1em}td{font-size:12px}.modal{border:1px s
 @media(max-width:900px){.app{grid-template-columns:1fr;grid-template-rows:auto 1fr;height:auto;min-height:100vh}.side{flex-direction:row;flex-wrap:wrap;align-items:center;padding:10px 14px}.logo{padding:4px 8px 4px 2px;font-size:20px}.logo .brand-icon{width:32px;height:32px}.side nav{display:flex;flex-wrap:wrap;gap:3px}.nav{padding:8px 10px;font-size:11px}.side-foot{margin:0 0 0 auto}.side-foot #who{display:none}.side-foot .row{gap:4px}.side-foot .btn{padding:6px 8px}.side-foot #logoutBtn{font-size:10px}main{padding:22px 18px}.login-card{min-height:0;grid-template-columns:.9fr 1.1fr}.login-story{min-height:540px;padding:30px}.story-copy{margin-top:70px}.plate-art{right:8%;bottom:18%;transform:scale(.78)}.login-form-side{padding:40px 30px}}
 @media(max-width:620px){#login{padding:12px}.login-card{display:block;min-height:0;max-width:440px;border-radius:21px}.login-story{display:none}.login-mobile-brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:800;letter-spacing:.14em;margin-bottom:35px}.login-form-side{padding:34px 26px 38px}.login-form-side h2{font-size:32px}.app{grid-template-rows:auto 1fr}.side{gap:6px}.side nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}.nav{white-space:nowrap}.side-foot{margin-left:auto}.live{padding:7px 9px}.side-foot #logoutBtn{margin-left:0}main{padding:24px 14px}.head{align-items:flex-start}.head h2{font-size:29px}.head #clock{font-size:9px;padding:8px}.tables{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.table-card{min-height:128px;padding:14px}.t-no{font-size:33px}.feed-panel{padding:16px}.toolbar input{max-width:100%!important;width:100%}.toolbar .btn{flex:1}.charts{grid-template-columns:1fr}.panel{padding:16px}.modal{padding:16px}.actions{flex-wrap:wrap}.actions .btn{min-width:30%}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Interactive live floor map */
+.floor-toolbar{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:14px;margin:-8px 0 -5px}.floor-legend{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.floor-legend span{display:flex;align-items:center;gap:7px;font-size:10px;color:var(--muted);font-weight:600}.legend-dot{width:7px;height:7px;border-radius:50%;background:#a9b4ad}.free-dot{background:#a9b4ad}.busy-dot{background:#6eaa80}.cook-dot{background:#d08a42}.ready-dot{background:#54a46a}.bill-dot{background:#758fc4}.view-switch{display:flex;gap:3px;padding:3px;border-radius:10px;border:1px solid var(--line);background:var(--panel)}.view-mode{border:0;border-radius:7px;background:transparent;padding:7px 10px;color:var(--muted);font:600 10px "Segoe UI",system-ui,sans-serif;cursor:pointer}.view-mode span{margin-right:4px}.view-mode[aria-pressed="true"]{background:var(--soft);color:var(--brand)}
+.tables.map-view{position:relative;display:block;min-height:490px;overflow:hidden;border:1px solid var(--line);border-radius:20px;background-color:color-mix(in srgb,var(--panel) 80%,var(--bg));background-image:radial-gradient(color-mix(in srgb,var(--muted) 15%,transparent) .7px,transparent .7px);background-size:16px 16px;box-shadow:inset 0 0 0 8px color-mix(in srgb,var(--panel) 65%,transparent),var(--shadow)}.tables.map-view:before{content:"";position:absolute;inset:18px;border:1px solid color-mix(in srgb,var(--line) 75%,transparent);border-radius:15px;pointer-events:none}.tables.map-view:after{content:"SERVICE AISLE";position:absolute;left:50%;top:67%;transform:translate(-50%,-50%);width:66%;height:34px;display:flex;align-items:center;justify-content:center;border-top:1px dashed color-mix(in srgb,var(--muted) 25%,transparent);border-bottom:1px dashed color-mix(in srgb,var(--muted) 25%,transparent);color:color-mix(in srgb,var(--muted) 70%,transparent);font-size:8px;font-weight:800;letter-spacing:.2em;pointer-events:none}.tables.map-view .table-card{position:absolute;left:var(--map-x);top:var(--map-y);transform:translate(-50%,-50%);width:140px;min-height:92px;padding:12px 14px;border-radius:14px;z-index:1;background:var(--panel)}.tables.map-view .table-card:hover,.tables.map-view .table-card:focus-visible{transform:translate(-50%,-53%);z-index:2;outline:2px solid var(--brand);outline-offset:2px}.tables.map-view .table-card:after{right:8px;top:9px;width:37px;height:37px;box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 5%,transparent),inset 0 0 0 7px color-mix(in srgb,var(--brand) 4%,transparent),inset 0 0 0 8px color-mix(in srgb,var(--brand) 13%,transparent)}.tables.map-view .table-card:before{content:"";position:absolute;inset:0 auto auto 0;width:4px;height:100%;border-radius:14px 0 0 14px;background:#a9b4ad}.tables.map-view .table-card.busy:before{background:#6eaa80}.tables.map-view .table-card.cooking:before{background:#d08a42}.tables.map-view .table-card.ready:before{background:#54a46a}.tables.map-view .table-card.billdue:before{background:#758fc4}.tables.map-view .t-no{font-size:29px}.tables.map-view .chip{position:relative;z-index:1;padding:4px 6px;font-size:7px}.tables.map-view .t-amount{margin-top:5px;font-size:10px}.tables.map-view .t-meta{font-size:8px}.tables.cards-view{display:grid}.tables.cards-view .table-card{position:relative;left:auto;top:auto;transform:none;width:auto}.tables.cards-view .table-card:before{display:none}
+@media(max-width:900px){.floor-toolbar{align-items:flex-start;flex-direction:column;grid-column:auto}.floor-legend{gap:12px}.tables.map-view{min-height:470px}.tables.map-view .table-card{width:clamp(105px,20vw,140px);padding:10px}.tables.map-view .t-no{font-size:25px}.tables.map-view .chip{font-size:6px}.tables.map-view .t-amount{font-size:9px}.tables.map-view .t-meta{font-size:7px}}
+@media(max-width:620px){.floor-toolbar{gap:10px}.floor-legend{gap:10px}.floor-legend span{font-size:9px}.view-switch{align-self:flex-end}.tables.map-view{min-height:460px}.tables.map-view:before{inset:10px}.tables.map-view:after{width:84%;height:27px;font-size:7px}.tables.map-view .table-card{width:clamp(68px,19vw,86px);min-height:77px;padding:8px 9px}.tables.map-view .t-no{font-size:22px}.tables.map-view .chip{font-size:5px;padding:3px 4px}.tables.map-view .bell{display:none}.tables.map-view .table-card:after{width:27px;height:27px;right:5px;top:7px}.tables.map-view .t-amount{font-size:8px}.tables.map-view .t-meta{font-size:6px}}
 </style>
 </head>
 <body>
@@ -261,7 +267,8 @@ thead th{font-size:9px;letter-spacing:.1em}td{font-size:12px}.modal{border:1px s
         <div id="clock" class="muted"></div>
       </div>
       <div class="floor-wrap">
-        <div id="tables" class="tables"></div>
+                <div class="floor-toolbar"><div class="floor-legend" aria-label="Table status legend"><span><i class="legend-dot free-dot"></i>Free</span><span><i class="legend-dot busy-dot"></i>Ordering</span><span><i class="legend-dot cook-dot"></i>Cooking</span><span><i class="legend-dot ready-dot"></i>Ready</span><span><i class="legend-dot bill-dot"></i>To bill</span></div><div class="view-switch" role="group" aria-label="Floor display"><button class="view-mode" data-floor-mode="map" aria-pressed="true"><span aria-hidden="true">&#9678;</span> Floor map</button><button class="view-mode" data-floor-mode="cards" aria-pressed="false"><span aria-hidden="true">&#9638;</span> Cards</button></div></div>
+        <div id="tables" class="tables map-view" aria-label="Live restaurant floor"></div>
         <aside class="panel feed-panel"><div class="feed-title"><span class="activity-dot"></span><b>Live activity</b></div><div class="feed-subtitle">A pulse from across the room</div><ul id="feed" class="feed"></ul></aside>
       </div>
     </section>
@@ -402,12 +409,15 @@ let menu = [];
 let order = {items: [], subtotal: 0, discount: 0, tax: 0, total: 0};
 let kitchen = [];
 let view = 'floor';
+let floorMode = 'map';
+try { floorMode = localStorage.getItem('floorMode') || 'map'; } catch (e) { /* ignore */ }
 let tableNo = null;
 let activeCat = 'All';
 let currentDoc = null;
 let es = null;
 let charts = null;
 const feed = [];
+const floorSpots = [[15,20],[37,18],[63,18],[85,20],[15,45],[37,45],[63,45],[85,45],[15,87],[37,87],[63,87],[85,87]];
 
 // ---------- API ----------
 async function api(path, params) {
@@ -638,16 +648,35 @@ async function loadTables() {
       free: '<span class="chip">Free</span>'}[state];
     const amount = r.occupied ? money(r.total) : (state === 'free' ? (session.role === 'ADMIN' ? 'No order yet' : 'Tap to start an order') : 'Serve now');
     const meta = r.occupied ? r.items + (r.items === 1 ? ' item' : ' items') + ' \u00b7 ' + r.mins + ' min' : '&nbsp;';
-    return `<div class="table-card ${state}" data-no="${r.no}">
+    const stateLabel = {ready: 'Ready to serve', cooking: 'Cooking', billdue: 'Bill due', busy: 'In service', free: 'Free'}[state];
+    const spot = floorSpots[r.no - 1] || [50, 50];
+    return `<div class="table-card ${state}" data-no="${r.no}" role="button" tabindex="0" aria-label="Table ${r.no}, ${stateLabel}${r.occupied ? ', ' + r.items + ' items, ' + money(r.total) : ''}" style="--map-x:${spot[0]}%;--map-y:${spot[1]}%">
       <div class="t-top"><span class="t-no">${r.no}</span>${chip}</div>
       <div class="t-amount">${amount}</div>
       <div class="t-meta">${meta}</div>
     </div>`;
   }).join('');
+  $('#tables').classList.toggle('map-view', floorMode === 'map');
+  $('#tables').classList.toggle('cards-view', floorMode === 'cards');
+  $$('[data-floor-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.floorMode === floorMode)));
 }
+$$('[data-floor-mode]').forEach(b => b.addEventListener('click', () => {
+  floorMode = b.dataset.floorMode;
+  $('#tables').classList.toggle('map-view', floorMode === 'map');
+  $('#tables').classList.toggle('cards-view', floorMode === 'cards');
+  $$('[data-floor-mode]').forEach(mode => mode.setAttribute('aria-pressed', String(mode.dataset.floorMode === floorMode)));
+  try { localStorage.setItem('floorMode', floorMode); } catch (e) { /* ignore */ }
+}));
 $('#tables').addEventListener('click', e => {
   const c = e.target.closest('.table-card');
   if (c) run(openTable(Number(c.dataset.no)));
+});
+$('#tables').addEventListener('keydown', e => {
+  const c = e.target.closest('.table-card');
+  if (c && (e.key === 'Enter' || e.key === ' ')) {
+    e.preventDefault();
+    run(openTable(Number(c.dataset.no)));
+  }
 });
 setInterval(() => {
   if (session && view === 'floor' && $('#orderModal').hidden) loadTables().catch(() => {});
