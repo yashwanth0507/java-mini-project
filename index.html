@@ -232,6 +232,9 @@ thead th{font-size:9px;letter-spacing:.1em}td{font-size:12px}.modal{border:1px s
 @media(max-width:950px){.range-toolbar{align-items:flex-start;flex-direction:column}.range-fields{width:100%;flex-wrap:wrap}.report-grid{grid-template-columns:1fr}.range-insights{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.range-insights>.eyebrow,.range-insights h3,.insight-feature,.insight-note{grid-column:1/-1}.insight-feature{grid-template-columns:1fr auto}.insight-feature b{grid-column:1}.insight-feature strong{grid-column:2;grid-row:2}.insight-row{align-self:stretch}}
 @media(max-width:620px){.report-heading{align-items:flex-start;gap:8px}.report-stamp{font-size:7px;padding:8px}.report-heading h2{font-size:29px}.report-heading p{max-width:240px;line-height:1.5}.range-presets{width:100%}.range-preset{flex:1;padding:8px 5px}.range-fields label{flex:1;min-width:120px}.range-fields input{width:100%}.range-fields .btn{flex:1}.range-arrow{display:none}.range-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.range-stats .stat{padding:14px}.range-stats .s-val{font-size:18px}.range-chart-panel canvas{height:220px}.range-insights{padding:15px}.daily-row{grid-template-columns:minmax(90px,1fr) minmax(38px,.7fr) minmax(76px,auto);gap:7px;font-size:9px}.daily-bar{display:none}.daily-bills{font-size:8px}.day-breakdown{padding:14px}.day-breakdown .panel-title h3{font-size:16px}}
 
+
+/* Clear feedback while Render and live service data wake up */
+#loginForm .btn.loading{display:flex;align-items:center;justify-content:center;gap:10px}#loginForm .btn.loading:before{content:"";width:14px;height:14px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:loginSpin .75s linear infinite}@keyframes loginSpin{to{transform:rotate(360deg)}}.table-loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-height:220px;color:var(--muted);background:linear-gradient(100deg,transparent 25%,rgba(120,150,130,.06) 48%,transparent 70%);background-size:220% 100%;animation:roomShimmer 1.7s ease-in-out infinite}.table-loading b{font:500 17px Georgia,serif;color:var(--text)}.table-loading small{font-size:10px}.load-orbit{width:32px;height:32px;border:1px solid var(--line);border-top-color:var(--brand);border-radius:50%;animation:loginSpin .9s linear infinite}.kitchen-loading{position:relative;grid-column:1/-1;min-height:280px}.tables.map-view .table-loading{position:absolute;min-height:0;background:none;animation:none}.tables.cards-view .table-loading{position:relative;min-height:220px}@keyframes roomShimmer{to{background-position:-220% 0}}
 </style>
 </head>
 <body>
@@ -421,6 +424,7 @@ const todayStr = () => {
 let session = null;
 try { session = JSON.parse(sessionStorage.getItem('session')); } catch (e) { session = null; }
 let menu = [];
+let menuReady = false;
 let order = {items: [], subtotal: 0, discount: 0, tax: 0, total: 0};
 let kitchen = [];
 let view = 'floor';
@@ -515,6 +519,8 @@ setInterval(() => {
 $('#loginForm').addEventListener('submit', async e => {
   e.preventDefault();
   $('#lErr').textContent = '';
+  const submit=$('#loginForm button[type="submit"]');
+  submit.disabled=true; submit.classList.add('loading'); submit.textContent='Signing in?';
   try {
     const r = await api('/api/login', {username: $('#lUser').value, password: $('#lPass').value});
     session = r;
@@ -523,6 +529,8 @@ $('#loginForm').addEventListener('submit', async e => {
     await startApp();
   } catch (err) {
     $('#lErr').textContent = err.message;
+  } finally {
+    submit.disabled=false; submit.classList.remove('loading'); submit.textContent='Sign in';
   }
 });
 
@@ -539,8 +547,6 @@ function logout(expired) {
 $('#logoutBtn').addEventListener('click', () => logout(false));
 
 async function startApp() {
-  await loadMenu();
-  await loadKitchen();
   $('#login').hidden = true;
   $('#app').hidden = false;
   $('#who').textContent = session.username + ' \u00b7 ' + session.role;
@@ -559,6 +565,9 @@ async function startApp() {
   renderFeed();
   showView(kitchenOnly ? 'kitchen' : 'floor');
   connectLive();
+  const initialLoads=[loadMenu()];
+  if (!kitchenOnly) initialLoads.push(loadKitchen());
+  Promise.all(initialLoads).catch(err => toast('The room is open; some details are still loading. ' + err.message, 'bad'));
 }
 
 // ---------- navigation ----------
@@ -566,8 +575,15 @@ function showView(name) {
   view = name;
   $$('.view').forEach(v => { v.hidden = v.id !== 'view-' + name; });
   $$('.nav').forEach(n => n.classList.toggle('active', n.dataset.view === name));
-  if (name === 'floor') run(loadTables());
-  if (name === 'kitchen') run(loadKitchen());
+  if (name === 'floor') {
+    $('#serviceCircuit').innerHTML='<div class="circuit-label"><span class="pulse-mark"></span> CONNECTING TO LIVE SERVICE</div>';
+    $('#tables').innerHTML='<div class="table-loading"><span class="load-orbit"></span><b>Opening your room</b><small>Syncing live table status?</small></div>';
+    run(loadTables());
+  }
+  if (name === 'kitchen') {
+    $('#board').innerHTML='<div class="table-loading kitchen-loading"><span class="load-orbit"></span><b>Waking the kitchen display</b><small>Checking for active tickets?</small></div>';
+    run(loadKitchen());
+  }
   if (name === 'menu') renderMenuView();
   if (name === 'history') run(loadHistory());
   if (name === 'dash') run(loadDashboard());
@@ -768,9 +784,11 @@ $('#fsBtn').addEventListener('click', () => {
 // ---------- order modal ----------
 async function loadMenu() {
   menu = await api('/api/menu');
+  menuReady = true;
   $('#catList').innerHTML = [...new Set(menu.map(m => m.category))].map(c => `<option value="${esc(c)}">`).join('');
 }
 async function openTable(no) {
+  if (!menuReady) await loadMenu();
   tableNo = no;
   activeCat = 'All';
   $('#dishSearch').value = '';
