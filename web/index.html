@@ -222,6 +222,10 @@ thead th{font-size:9px;letter-spacing:.1em}td{font-size:12px}.modal{border:1px s
 .tables.map-view{position:relative;display:block;min-height:490px;overflow:hidden;border:1px solid var(--line);border-radius:20px;background-color:color-mix(in srgb,var(--panel) 80%,var(--bg));background-image:radial-gradient(color-mix(in srgb,var(--muted) 15%,transparent) .7px,transparent .7px);background-size:16px 16px;box-shadow:inset 0 0 0 8px color-mix(in srgb,var(--panel) 65%,transparent),var(--shadow)}.tables.map-view:before{content:"";position:absolute;inset:18px;border:1px solid color-mix(in srgb,var(--line) 75%,transparent);border-radius:15px;pointer-events:none}.tables.map-view:after{content:"SERVICE AISLE";position:absolute;left:50%;top:67%;transform:translate(-50%,-50%);width:66%;height:34px;display:flex;align-items:center;justify-content:center;border-top:1px dashed color-mix(in srgb,var(--muted) 25%,transparent);border-bottom:1px dashed color-mix(in srgb,var(--muted) 25%,transparent);color:color-mix(in srgb,var(--muted) 70%,transparent);font-size:8px;font-weight:800;letter-spacing:.2em;pointer-events:none}.tables.map-view .table-card{position:absolute;left:var(--map-x);top:var(--map-y);transform:translate(-50%,-50%);width:140px;min-height:92px;padding:12px 14px;border-radius:14px;z-index:1;background:var(--panel)}.tables.map-view .table-card:hover,.tables.map-view .table-card:focus-visible{transform:translate(-50%,-53%);z-index:2;outline:2px solid var(--brand);outline-offset:2px}.tables.map-view .table-card:after{right:8px;top:9px;width:37px;height:37px;box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 5%,transparent),inset 0 0 0 7px color-mix(in srgb,var(--brand) 4%,transparent),inset 0 0 0 8px color-mix(in srgb,var(--brand) 13%,transparent)}.tables.map-view .table-card:before{content:"";position:absolute;inset:0 auto auto 0;width:4px;height:100%;border-radius:14px 0 0 14px;background:#a9b4ad}.tables.map-view .table-card.busy:before{background:#6eaa80}.tables.map-view .table-card.cooking:before{background:#d08a42}.tables.map-view .table-card.ready:before{background:#54a46a}.tables.map-view .table-card.billdue:before{background:#758fc4}.tables.map-view .t-no{font-size:29px}.tables.map-view .chip{position:relative;z-index:1;padding:4px 6px;font-size:7px}.tables.map-view .t-amount{margin-top:5px;font-size:10px}.tables.map-view .t-meta{font-size:8px}.tables.cards-view{display:grid}.tables.cards-view .table-card{position:relative;left:auto;top:auto;transform:none;width:auto}.tables.cards-view .table-card:before{display:none}
 @media(max-width:900px){.floor-toolbar{align-items:flex-start;flex-direction:column;grid-column:auto}.floor-legend{gap:12px}.tables.map-view{min-height:470px}.tables.map-view .table-card{width:clamp(105px,20vw,140px);padding:10px}.tables.map-view .t-no{font-size:25px}.tables.map-view .chip{font-size:6px}.tables.map-view .t-amount{font-size:9px}.tables.map-view .t-meta{font-size:7px}}
 @media(max-width:620px){.floor-toolbar{gap:10px}.floor-legend{gap:10px}.floor-legend span{font-size:9px}.view-switch{align-self:flex-end}.tables.map-view{min-height:460px}.tables.map-view:before{inset:10px}.tables.map-view:after{width:84%;height:27px;font-size:7px}.tables.map-view .table-card{width:clamp(68px,19vw,86px);min-height:77px;padding:8px 9px}.tables.map-view .t-no{font-size:22px}.tables.map-view .chip{font-size:5px;padding:3px 4px}.tables.map-view .bell{display:none}.tables.map-view .table-card:after{width:27px;height:27px;right:5px;top:7px}.tables.map-view .t-amount{font-size:8px}.tables.map-view .t-meta{font-size:6px}}
+/* Live service circuit and room arranger */
+.service-circuit{margin:-5px 0 24px;padding:16px 18px 18px;border-radius:18px;background:#173b32;color:#f3f5ec;overflow:hidden;box-shadow:0 12px 28px rgba(16,53,42,.12)}.circuit-label{display:flex;align-items:center;gap:8px;margin-bottom:13px;font-size:8px;font-weight:800;letter-spacing:.19em;color:#a8bdb1}.pulse-mark{width:7px;height:7px;border-radius:50%;background:#c9e688;box-shadow:0 0 0 4px rgba(201,230,136,.12)}.circuit-live{margin-left:auto;color:#cde99a;font-size:8px}.circuit-track{display:flex;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#41675a transparent}.circuit-stage{display:flex;align-items:center;gap:9px;flex:1;min-width:150px;text-align:left;border:0;border-right:1px solid rgba(223,237,223,.13);background:transparent;color:inherit;padding:9px 12px;cursor:pointer}.circuit-stage:first-child{padding-left:0}.circuit-stage:last-child{border:0}.circuit-stage:hover,.circuit-stage.selected{background:rgba(211,235,167,.09);border-radius:9px}.stage-index{align-self:flex-start;color:#819d8e;font:500 9px Georgia,serif}.stage-copy{display:grid;gap:4px}.stage-copy b{font-size:10px;white-space:nowrap;color:#edf4e9}.stage-copy small{font-size:8px;white-space:nowrap;color:#9bb2a4}.circuit-stage>strong{margin-left:auto;color:#d0e99b;font:500 21px Georgia,serif}.floor-actions{display:flex;align-items:center;gap:7px}.arrange-button{border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--brand);padding:7px 10px;font:600 10px "Segoe UI",system-ui,sans-serif;cursor:pointer}.arrange-button[aria-pressed="true"]{background:var(--brand);color:white}.tables.map-view.layout-edit .table-card{cursor:grab;touch-action:none;user-select:none}.tables.map-view.layout-edit .table-card.dragging{cursor:grabbing;z-index:5;transform:translate(-50%,-55%) scale(1.04);box-shadow:0 18px 40px rgba(15,47,37,.24);outline:2px solid var(--brand)}.drag-mark{display:none}.tables.map-view.layout-edit .drag-mark{position:absolute;right:9px;bottom:6px;z-index:3;display:block;color:var(--muted);font-size:11px}.empty-floor{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:7px;width:max-content;max-width:90%;text-align:center;color:var(--muted)}.empty-floor b{color:var(--text);font:500 18px Georgia,serif}.empty-floor small{font-size:10px}
+@media(max-width:1000px){.circuit-stage{min-width:140px}.floor-actions{flex-wrap:wrap;justify-content:flex-end}}
+@media(max-width:620px){.service-circuit{margin:0 -3px 18px;padding:14px;border-radius:14px}.circuit-stage{min-width:132px;padding:8px}.stage-copy b{font-size:9px}.stage-copy small{font-size:7px}.floor-actions{width:100%;justify-content:flex-start}.tables.map-view.layout-edit .table-card{touch-action:none}}
 </style>
 </head>
 <body>
@@ -263,11 +267,12 @@ thead th{font-size:9px;letter-spacing:.1em}td{font-size:12px}.modal{border:1px s
     <!-- Floor -->
     <section id="view-floor" class="view">
       <div class="head">
-        <div><div class="eyebrow floor-eyebrow">SERVICE OVERVIEW</div><h2>On the floor</h2><div id="floorStats" class="muted"></div></div>
+        <div><div class="eyebrow floor-eyebrow">ROOM / LIVE SERVICE</div><h2>The room, in motion</h2><div id="floorStats" class="muted"></div></div>
         <div id="clock" class="muted"></div>
       </div>
+      <section id="serviceCircuit" class="service-circuit" aria-label="Live service stages"></section>
       <div class="floor-wrap">
-                <div class="floor-toolbar"><div class="floor-legend" aria-label="Table status legend"><span><i class="legend-dot free-dot"></i>Free</span><span><i class="legend-dot busy-dot"></i>Ordering</span><span><i class="legend-dot cook-dot"></i>Cooking</span><span><i class="legend-dot ready-dot"></i>Ready</span><span><i class="legend-dot bill-dot"></i>To bill</span></div><div class="view-switch" role="group" aria-label="Floor display"><button class="view-mode" data-floor-mode="map" aria-pressed="true"><span aria-hidden="true">&#9678;</span> Floor map</button><button class="view-mode" data-floor-mode="cards" aria-pressed="false"><span aria-hidden="true">&#9638;</span> Cards</button></div></div>
+                <div class="floor-toolbar"><div class="floor-legend" aria-label="Table status legend"><span><i class="legend-dot free-dot"></i>Free</span><span><i class="legend-dot busy-dot"></i>Ordering</span><span><i class="legend-dot cook-dot"></i>Cooking</span><span><i class="legend-dot ready-dot"></i>Ready</span><span><i class="legend-dot bill-dot"></i>To bill</span></div><div class="floor-actions"><div class="view-switch" role="group" aria-label="Floor display"><button class="view-mode" data-floor-mode="map" aria-pressed="true">Room</button><button class="view-mode" data-floor-mode="cards" aria-pressed="false">List</button></div><button id="arrangeBtn" class="arrange-button" type="button" aria-pressed="false">Arrange room</button><button id="resetLayoutBtn" class="arrange-button" type="button" hidden>Reset layout</button></div></div>
         <div id="tables" class="tables map-view" aria-label="Live restaurant floor"></div>
         <aside class="panel feed-panel"><div class="feed-title"><span class="activity-dot"></span><b>Live activity</b></div><div class="feed-subtitle">A pulse from across the room</div><ul id="feed" class="feed"></ul></aside>
       </div>
@@ -409,8 +414,9 @@ let menu = [];
 let order = {items: [], subtotal: 0, discount: 0, tax: 0, total: 0};
 let kitchen = [];
 let view = 'floor';
-let floorMode = 'map';
-try { floorMode = localStorage.getItem('floorMode') || 'map'; } catch (e) { /* ignore */ }
+let floorMode='map', tableFilter='all', floorLayout={}, layoutEdit=false, activeDrag=null, suppressOpenUntil=0, latestTableRows=[];
+try { floorMode=localStorage.getItem('floorMode')||'map'; } catch (e) { /* ignore */ }
+try { floorLayout=JSON.parse(localStorage.getItem('floorLayout')||'{}')||{}; } catch (e) { floorLayout={}; }
 let tableNo = null;
 let activeCat = 'All';
 let currentDoc = null;
@@ -629,6 +635,14 @@ function renderFeed() {
 }
 
 // ---------- floor ----------
+function stageForTable(r) {
+  if(r.toBill) return 'checkout'; if(r.ready>0) return 'ready'; if(r.cooking>0) return 'kitchen';
+  return r.occupied?'ordering':'open';
+}
+function renderServiceCircuit(rows) {
+  const stages=[['all','Whole room','tables in view',rows.length],['open','Open','ready for guests',rows.filter(r=>stageForTable(r)==='open').length],['ordering','At the table','orders in progress',rows.filter(r=>stageForTable(r)==='ordering').length],['kitchen','In the kitchen','being prepared',rows.filter(r=>stageForTable(r)==='kitchen').length],['ready','Ready to serve','at the pass',rows.filter(r=>stageForTable(r)==='ready').length],['checkout','Ready to close','bill due',rows.filter(r=>stageForTable(r)==='checkout').length]];
+  $('#serviceCircuit').innerHTML='<div class="circuit-label"><span class="pulse-mark"></span> SERVICE CIRCUIT <span class="circuit-live">LIVE</span></div><div class="circuit-track">'+stages.map((s,i)=>`<button class="circuit-stage ${s[0]===tableFilter?'selected':''}" data-flow-filter="${s[0]}" aria-pressed="${s[0]===tableFilter}"><span class="stage-index">${String(i+1).padStart(2,'0')}</span><span class="stage-copy"><b>${s[1]}</b><small>${s[2]}</small></span><strong>${s[3]}</strong></button>`).join('')+'</div>';
+}
 async function loadTables() {
   const rows = await api('/api/tables');
   let ready = 0, used = 0, running = 0, due = 0;
@@ -639,7 +653,8 @@ async function loadTables() {
     running += r.total;
   });
   $('#floorStats').textContent = used + ' occupied \u00b7 ' + (rows.length - used) + ' free \u00b7 ' + ready + ' ready to serve \u00b7 ' + due + ' to bill \u00b7 running ' + money(running);
-  $('#tables').innerHTML = rows.map(r => {
+  latestTableRows=rows; renderServiceCircuit(rows);
+  $('#tables').innerHTML = rows.filter(r=>tableFilter==='all'||stageForTable(r)===tableFilter).map(r => {
     const state = r.ready > 0 ? 'ready' : (r.cooking > 0 ? 'cooking' : (r.toBill ? 'billdue' : (r.occupied ? 'busy' : 'free')));
     const chip = {ready: '<span class="chip rdy"><span class="bell">&#128276;</span> Ready</span>',
       cooking: '<span class="chip cook">Cooking</span>',
@@ -649,31 +664,35 @@ async function loadTables() {
     const amount = r.occupied ? money(r.total) : (state === 'free' ? (session.role === 'ADMIN' ? 'No order yet' : 'Tap to start an order') : 'Serve now');
     const meta = r.occupied ? r.items + (r.items === 1 ? ' item' : ' items') + ' \u00b7 ' + r.mins + ' min' : '&nbsp;';
     const stateLabel = {ready: 'Ready to serve', cooking: 'Cooking', billdue: 'Bill due', busy: 'In service', free: 'Free'}[state];
-    const spot = floorSpots[r.no - 1] || [50, 50];
+    const spot = floorLayout[r.no] || floorSpots[r.no - 1] || [50, 50];
     return `<div class="table-card ${state}" data-no="${r.no}" role="button" tabindex="0" aria-label="Table ${r.no}, ${stateLabel}${r.occupied ? ', ' + r.items + ' items, ' + money(r.total) : ''}" style="--map-x:${spot[0]}%;--map-y:${spot[1]}%">
-      <div class="t-top"><span class="t-no">${r.no}</span>${chip}</div>
+      <span class="drag-mark" aria-hidden="true">&#10247;</span><div class="t-top"><span class="t-no">${r.no}</span>${chip}</div>
       <div class="t-amount">${amount}</div>
       <div class="t-meta">${meta}</div>
     </div>`;
-  }).join('');
+  }).join('') || '<div class="empty-floor"><b>Nothing in this stage</b><small>Tables will appear here as service moves.</small></div>';
   $('#tables').classList.toggle('map-view', floorMode === 'map');
   $('#tables').classList.toggle('cards-view', floorMode === 'cards');
+  $('#tables').classList.toggle('layout-edit',layoutEdit&&floorMode==='map');
+  $('#arrangeBtn').hidden=floorMode!=='map'; $('#arrangeBtn').setAttribute('aria-pressed',String(layoutEdit)); $('#arrangeBtn').textContent=layoutEdit?'Done arranging':'Arrange room'; $('#resetLayoutBtn').hidden=!layoutEdit;
+  $$('[data-flow-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.flowFilter===tableFilter)));
   $$('[data-floor-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.floorMode === floorMode)));
 }
-$$('[data-floor-mode]').forEach(b => b.addEventListener('click', () => {
-  floorMode = b.dataset.floorMode;
-  $('#tables').classList.toggle('map-view', floorMode === 'map');
-  $('#tables').classList.toggle('cards-view', floorMode === 'cards');
-  $$('[data-floor-mode]').forEach(mode => mode.setAttribute('aria-pressed', String(mode.dataset.floorMode === floorMode)));
-  try { localStorage.setItem('floorMode', floorMode); } catch (e) { /* ignore */ }
-}));
+$$('[data-floor-mode]').forEach(b=>b.addEventListener('click',()=>{ floorMode=b.dataset.floorMode; if(floorMode!=='map')layoutEdit=false; try{localStorage.setItem('floorMode',floorMode)}catch(e){} run(loadTables()); }));
+$('#serviceCircuit').addEventListener('click',e=>{const stage=e.target.closest('[data-flow-filter]');if(!stage)return;tableFilter=stage.dataset.flowFilter;run(loadTables());});
+$('#arrangeBtn').addEventListener('click',()=>{layoutEdit=!layoutEdit;$('#tables').classList.toggle('layout-edit',layoutEdit);$('#arrangeBtn').setAttribute('aria-pressed',String(layoutEdit));$('#arrangeBtn').textContent=layoutEdit?'Done arranging':'Arrange room';$('#resetLayoutBtn').hidden=!layoutEdit;});
+$('#resetLayoutBtn').addEventListener('click',()=>{floorLayout={};try{localStorage.removeItem('floorLayout')}catch(e){}run(loadTables());});
+$('#tables').addEventListener('pointerdown',e=>{const c=e.target.closest('.table-card');if(!layoutEdit||!c||e.button!==0)return;e.preventDefault();activeDrag={c,id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};c.setPointerCapture(e.pointerId);c.classList.add('dragging');});
+$('#tables').addEventListener('pointermove',e=>{if(!activeDrag||activeDrag.id!==e.pointerId)return;const dx=e.clientX-activeDrag.x,dy=e.clientY-activeDrag.y;if(Math.abs(dx)+Math.abs(dy)>3)activeDrag.moved=true;if(!activeDrag.moved)return;const b=$('#tables').getBoundingClientRect();const x=Math.max(10,Math.min(90,(e.clientX-b.left)/b.width*100)),y=Math.max(12,Math.min(88,(e.clientY-b.top)/b.height*100));activeDrag.c.style.setProperty('--map-x',x+'%');activeDrag.c.style.setProperty('--map-y',y+'%');});
+function finishTableDrag(e){if(!activeDrag||activeDrag.id!==e.pointerId)return;const {c,moved}=activeDrag;c.classList.remove('dragging');if(c.hasPointerCapture(e.pointerId))c.releasePointerCapture(e.pointerId);if(moved){floorLayout[c.dataset.no]=[parseFloat(c.style.getPropertyValue('--map-x')),parseFloat(c.style.getPropertyValue('--map-y'))];try{localStorage.setItem('floorLayout',JSON.stringify(floorLayout))}catch(e){}suppressOpenUntil=Date.now()+350;}activeDrag=null;}
+$('#tables').addEventListener('pointerup',finishTableDrag);$('#tables').addEventListener('pointercancel',finishTableDrag);
 $('#tables').addEventListener('click', e => {
   const c = e.target.closest('.table-card');
-  if (c) run(openTable(Number(c.dataset.no)));
+  if (c && !layoutEdit && Date.now()>=suppressOpenUntil) run(openTable(Number(c.dataset.no)));
 });
 $('#tables').addEventListener('keydown', e => {
   const c = e.target.closest('.table-card');
-  if (c && (e.key === 'Enter' || e.key === ' ')) {
+  if (c && !layoutEdit && (e.key === 'Enter' || e.key === ' ')) {
     e.preventDefault();
     run(openTable(Number(c.dataset.no)));
   }
