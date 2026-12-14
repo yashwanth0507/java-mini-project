@@ -31,6 +31,32 @@ public class DashboardDAO {
         return hours;
     }
 
+    // Daily sales, bill count, discounts and GST for an inclusive date interval.
+    public Map<LocalDate, double[]> getDailySales(LocalDate startDate, LocalDate endDate) throws SQLException {
+        Map<LocalDate, double[]> result = new LinkedHashMap<LocalDate, double[]>();
+        for (LocalDate day = startDate; !day.isAfter(endDate); day = day.plusDays(1)) {
+            result.put(day, new double[]{0.0, 0.0, 0.0, 0.0});
+        }
+        String sql = "SELECT DATE(o.order_date) AS d, COUNT(*) AS bills, "
+                + "COALESCE(SUM(b.total),0) AS sales, COALESCE(SUM(b.discount),0) AS discounts, "
+                + "COALESCE(SUM(b.tax),0) AS gst "
+                + "FROM bills b JOIN orders o ON b.order_id = o.order_id "
+                + "WHERE o.order_date >= ? AND o.order_date < ? GROUP BY DATE(o.order_date)";
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setTimestamp(1, java.sql.Timestamp.valueOf(startDate.atStartOfDay()));
+            ps.setTimestamp(2, java.sql.Timestamp.valueOf(endDate.plusDays(1).atStartOfDay()));
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    result.put(rs.getDate("d").toLocalDate(), new double[]{
+                            rs.getInt("bills"), rs.getDouble("sales"),
+                            rs.getDouble("discounts"), rs.getDouble("gst")});
+                }
+            }
+        }
+        return result;
+    }
+
     // Sales total for each of the last 'days' days, oldest first (missing days are 0)
     public Map<LocalDate, Double> getDailyTotals(LocalDate endDate, int days) throws SQLException {
         LocalDate start = endDate.minusDays(days - 1);

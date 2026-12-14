@@ -624,6 +624,44 @@ public class WebServer {
             return false;
         }
 
+        // --- interval sales report (admin) ---
+        if (p.equals("/api/sales-range")) {
+            requireAdmin(user);
+            LocalDate from;
+            LocalDate to;
+            try {
+                from = LocalDate.parse(req.str("from"));
+                to = LocalDate.parse(req.str("to"));
+            } catch (DateTimeParseException e) {
+                throw new ApiException(400, "Choose a valid start and end date.");
+            }
+            if (from.isAfter(to)) {
+                throw new ApiException(400, "The start date must be on or before the end date.");
+            }
+            if (from.plusDays(365).isBefore(to)) {
+                throw new ApiException(400, "Choose an interval of 366 days or less.");
+            }
+            Map<LocalDate, double[]> daily = dashboardDAO.getDailySales(from, to);
+            Json.Arr days = new Json.Arr();
+            int billCount = 0;
+            double sales = 0, discounts = 0, gst = 0;
+            for (Map.Entry<LocalDate, double[]> entry : daily.entrySet()) {
+                double[] values = entry.getValue();
+                billCount += (int) values[0];
+                sales += values[1];
+                discounts += values[2];
+                gst += values[3];
+                days.add(new Json.Obj().put("date", entry.getKey().toString())
+                        .put("bills", (int) values[0]).put("sales", values[1])
+                        .put("discount", values[2]).put("gst", values[3]));
+            }
+            sendJson(out, 200, new Json.Obj().put("from", from.toString()).put("to", to.toString())
+                    .put("days", days).put("bills", billCount).put("sales", sales)
+                    .put("discount", discounts).put("gst", gst)
+                    .put("average", billCount == 0 ? 0.0 : sales / billCount));
+            return false;
+        }
+
         // --- dashboard (admin) ---
         if (p.equals("/api/dashboard")) {
             requireAdmin(user);

@@ -226,6 +226,12 @@ thead th{font-size:9px;letter-spacing:.1em}td{font-size:12px}.modal{border:1px s
 .service-circuit{margin:-5px 0 24px;padding:16px 18px 18px;border-radius:18px;background:#173b32;color:#f3f5ec;overflow:hidden;box-shadow:0 12px 28px rgba(16,53,42,.12)}.circuit-label{display:flex;align-items:center;gap:8px;margin-bottom:13px;font-size:8px;font-weight:800;letter-spacing:.19em;color:#a8bdb1}.pulse-mark{width:7px;height:7px;border-radius:50%;background:#c9e688;box-shadow:0 0 0 4px rgba(201,230,136,.12)}.circuit-live{margin-left:auto;color:#cde99a;font-size:8px}.circuit-track{display:flex;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#41675a transparent}.circuit-stage{display:flex;align-items:center;gap:9px;flex:1;min-width:150px;text-align:left;border:0;border-right:1px solid rgba(223,237,223,.13);background:transparent;color:inherit;padding:9px 12px;cursor:pointer}.circuit-stage:first-child{padding-left:0}.circuit-stage:last-child{border:0}.circuit-stage:hover,.circuit-stage.selected{background:rgba(211,235,167,.09);border-radius:9px}.stage-index{align-self:flex-start;color:#819d8e;font:500 9px Georgia,serif}.stage-copy{display:grid;gap:4px}.stage-copy b{font-size:10px;white-space:nowrap;color:#edf4e9}.stage-copy small{font-size:8px;white-space:nowrap;color:#9bb2a4}.circuit-stage>strong{margin-left:auto;color:#d0e99b;font:500 21px Georgia,serif}.floor-actions{display:flex;align-items:center;gap:7px}.arrange-button{border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--brand);padding:7px 10px;font:600 10px "Segoe UI",system-ui,sans-serif;cursor:pointer}.arrange-button[aria-pressed="true"]{background:var(--brand);color:white}.tables.map-view.layout-edit .table-card{cursor:grab;touch-action:none;user-select:none}.tables.map-view.layout-edit .table-card.dragging{cursor:grabbing;z-index:5;transform:translate(-50%,-55%) scale(1.04);box-shadow:0 18px 40px rgba(15,47,37,.24);outline:2px solid var(--brand)}.drag-mark{display:none}.tables.map-view.layout-edit .drag-mark{position:absolute;right:9px;bottom:6px;z-index:3;display:block;color:var(--muted);font-size:11px}.empty-floor{position:absolute;z-index:1;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:7px;width:max-content;max-width:90%;text-align:center;color:var(--muted)}.empty-floor b{color:var(--text);font:500 18px Georgia,serif}.empty-floor small{font-size:10px}
 @media(max-width:1000px){.circuit-stage{min-width:140px}.floor-actions{flex-wrap:wrap;justify-content:flex-end}}
 @media(max-width:620px){.service-circuit{margin:0 -3px 18px;padding:14px;border-radius:14px}.circuit-stage{min-width:132px;padding:8px}.stage-copy b{font-size:9px}.stage-copy small{font-size:7px}.floor-actions{width:100%;justify-content:flex-start}.tables.map-view.layout-edit .table-card{touch-action:none}}
+
+/* Interval sales report */
+.report-heading{display:flex;align-items:center;justify-content:space-between;margin:4px 0 24px}.report-heading .eyebrow{color:var(--brand);margin-bottom:8px}.report-heading h2{margin:0}.report-heading p{margin:8px 0 0;color:var(--muted);font-size:12px}.report-stamp{display:flex;align-items:center;gap:9px;padding:10px 13px;background:var(--panel);border:1px solid var(--line);border-radius:99px;font-size:9px;font-weight:800;letter-spacing:.12em;color:var(--brand)}.range-toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 14px;margin-bottom:16px;border:1px solid var(--line);border-radius:13px;background:var(--panel)}.range-presets{display:flex;gap:4px;padding:3px;background:var(--bg);border-radius:9px}.range-preset{border:0;background:transparent;border-radius:7px;padding:8px 11px;color:var(--muted);font:600 10px "Segoe UI",system-ui,sans-serif;cursor:pointer}.range-preset.active{background:var(--panel);color:var(--brand);box-shadow:0 2px 8px rgba(0,0,0,.07)}.range-fields{display:flex;align-items:end;gap:8px}.range-fields label{margin:0;color:var(--muted);font-size:8px;letter-spacing:.12em}.range-fields input{width:145px;height:36px;margin-top:4px;padding:6px 9px;border-radius:8px;font-size:10px}.range-arrow{padding-bottom:10px;color:var(--muted);font-size:12px}.range-fields .btn{height:36px;padding:7px 11px;font-size:10px;white-space:nowrap}.range-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}.range-stats .stat{padding:17px 19px;border-radius:13px}.range-stats .stat:after{width:58px;height:58px;right:-18px;top:-20px}.range-stats .s-title{font-size:9px;letter-spacing:.1em}.range-stats .s-val{font-size:24px}.range-stats .stat small{display:block;margin-top:7px;color:var(--muted);font-size:9px}.range-stats .sales-stat{background:#173b32;color:#f3f5ec;border-color:#173b32}.range-stats .sales-stat .s-title,.range-stats .sales-stat small{color:#b8c9bd}.range-stats .sales-stat .s-val{color:#d0e99b}.report-grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(230px,.75fr);gap:14px;margin-bottom:14px}.range-chart-panel,.range-insights,.day-breakdown{border-radius:14px}.panel-title{display:flex;align-items:center;justify-content:space-between;gap:12px}.panel-title .eyebrow,.range-insights>.eyebrow{font-size:8px;color:var(--brand);font-weight:800;letter-spacing:.15em}.panel-title h3,.range-insights h3{margin:5px 0 0;font:500 19px Georgia,serif;letter-spacing:-.03em}.range-total-badge{padding:7px 10px;background:var(--soft);border-radius:8px;color:var(--brand);font-weight:700;font-size:11px}.chart-caption{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}.range-chart-panel .chart-caption p{font-size:10px;margin:0}.chart-caption span{color:var(--brand);font-size:9px;text-align:right}.range-chart-panel canvas{height:260px;margin-top:8px}.range-insights{background:linear-gradient(155deg,#f7f5ec,#eef2e8)}[data-theme="dark"] .range-insights{background:linear-gradient(155deg,#1a2b25,#172722)}.insight-feature{display:grid;gap:8px;margin:19px 0 14px;padding:15px;border-radius:11px;background:var(--panel);border:1px solid var(--line)}.insight-feature span{font-size:8px;font-weight:800;letter-spacing:.12em;color:var(--muted)}.insight-feature b{font:500 21px Georgia,serif}.insight-feature strong{font-size:12px;color:var(--brand)}.insight-row{display:flex;justify-content:space-between;gap:8px;padding:10px 1px;border-bottom:1px solid var(--line);font-size:10px}.insight-row span{color:var(--muted)}.insight-note{margin-top:14px;color:var(--muted);font-size:9px;line-height:1.6}.day-breakdown{padding:18px}.day-breakdown .panel-title{margin-bottom:12px}.day-breakdown .panel-title h3{font-size:18px}.day-breakdown #rangeSummary{font-size:9px}.daily-rows{max-height:400px;overflow:auto}.daily-row{display:grid;grid-template-columns:minmax(110px,1.3fr) minmax(80px,2fr) 56px minmax(95px,auto);align-items:center;gap:12px;padding:9px 4px;border-bottom:1px solid var(--line);font-size:10px}.daily-row time{color:var(--text)}.daily-bar{height:5px;border-radius:9px;background:var(--bg);overflow:hidden}.daily-bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--brand),var(--brand2))}.daily-bills{color:var(--muted);font-size:9px}.daily-row>b{text-align:right;font-variant-numeric:tabular-nums}.range-stats .s-val{font-size:clamp(17px,2vw,24px)}
+@media(max-width:950px){.range-toolbar{align-items:flex-start;flex-direction:column}.range-fields{width:100%;flex-wrap:wrap}.report-grid{grid-template-columns:1fr}.range-insights{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.range-insights>.eyebrow,.range-insights h3,.insight-feature,.insight-note{grid-column:1/-1}.insight-feature{grid-template-columns:1fr auto}.insight-feature b{grid-column:1}.insight-feature strong{grid-column:2;grid-row:2}.insight-row{align-self:stretch}}
+@media(max-width:620px){.report-heading{align-items:flex-start;gap:8px}.report-stamp{font-size:7px;padding:8px}.report-heading h2{font-size:29px}.report-heading p{max-width:240px;line-height:1.5}.range-presets{width:100%}.range-preset{flex:1;padding:8px 5px}.range-fields label{flex:1;min-width:120px}.range-fields input{width:100%}.range-fields .btn{flex:1}.range-arrow{display:none}.range-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.range-stats .stat{padding:14px}.range-stats .s-val{font-size:18px}.range-chart-panel canvas{height:220px}.range-insights{padding:15px}.daily-row{grid-template-columns:minmax(90px,1fr) minmax(38px,.7fr) minmax(76px,auto);gap:7px;font-size:9px}.daily-bar{display:none}.daily-bills{font-size:8px}.day-breakdown{padding:14px}.day-breakdown .panel-title h3{font-size:16px}}
+
 </style>
 </head>
 <body>
@@ -250,7 +256,7 @@ thead th{font-size:9px;letter-spacing:.1em}td{font-size:12px}.modal{border:1px s
       <button class="nav" data-view="kitchen">&#128293; Kitchen <span id="kBadge" class="nav-badge" hidden>0</span></button>
       <button class="nav admin-only" data-view="menu">&#128203; Menu</button>
       <button class="nav" data-view="history">&#129534; History</button>
-      <button class="nav admin-only" data-view="dash">&#128200; Dashboard</button>
+      <button class="nav admin-only" data-view="dash">&#128200; Sales report</button>
     </nav>
     <div class="side-foot">
       <div id="liveBadge" class="live"><span class="dot"></span><span id="liveText">Connecting...</span></div>
@@ -319,20 +325,24 @@ thead th{font-size:9px;letter-spacing:.1em}td{font-size:12px}.modal{border:1px s
       </div>
     </section>
 
-    <!-- Dashboard -->
+    <!-- Sales intelligence -->
     <section id="view-dash" class="view" hidden>
-      <div class="head"><div><h2>Live dashboard</h2><div id="dashDate" class="muted"></div></div></div>
-      <div class="stats">
-        <div class="panel stat"><div class="s-title">Bills today</div><div id="sBills" class="s-val">0</div></div>
-        <div class="panel stat"><div class="s-title">Sales today</div><div id="sSales" class="s-val">0</div></div>
-        <div class="panel stat"><div class="s-title">Discounts given</div><div id="sDisc" class="s-val">0</div></div>
-        <div class="panel stat"><div class="s-title">GST collected</div><div id="sGst" class="s-val">0</div></div>
+      <div class="report-heading"><div><div class="eyebrow">MISE / SALES INTELLIGENCE</div><h2>Sales, over time</h2><p>Choose a stretch of service. See how the days add up.</p></div><div class="report-stamp"><span class="pulse-mark"></span> LIVE DATA</div></div>
+      <div class="range-toolbar">
+        <div class="range-presets" role="group" aria-label="Quick date ranges"><button class="range-preset" data-range-preset="7">7 days</button><button class="range-preset active" data-range-preset="30">30 days</button><button class="range-preset" data-range-preset="month">This month</button></div>
+        <div class="range-fields"><label>FROM<input id="rangeFrom" type="date"></label><span class="range-arrow" aria-hidden="true">&#8594;</span><label>TO<input id="rangeTo" type="date"></label><button id="rangeApply" class="btn primary">Show interval</button><button id="rangeCsv" class="btn ghost" title="Download this interval as CSV">&#8595; CSV</button></div>
       </div>
-      <div class="charts">
-        <div class="panel"><b>Sales by hour (Rs.)</b><canvas id="hourChart"></canvas></div>
-        <div class="panel"><b>Last 7 days (Rs.)</b><canvas id="weekChart"></canvas></div>
+      <div class="stats range-stats">
+        <div class="panel stat sales-stat"><div class="s-title">Total sales</div><div id="sSales" class="s-val">Rs. 0</div><small id="rangeCaption">Selected interval</small></div>
+        <div class="panel stat"><div class="s-title">Bills issued</div><div id="sBills" class="s-val">0</div><small>Completed orders</small></div>
+        <div class="panel stat"><div class="s-title">Average bill</div><div id="sAverage" class="s-val">Rs. 0</div><small>Sales per bill</small></div>
+        <div class="panel stat"><div class="s-title">GST collected</div><div id="sGst" class="s-val">Rs. 0</div><small>Across selected days</small></div>
       </div>
-      <div class="panel"><b>Best-selling items</b><div id="bestList"></div></div>
+      <div class="report-grid">
+        <div class="panel range-chart-panel"><div class="panel-title"><div><div class="eyebrow">DAILY RHYTHM</div><h3 id="rangeChartTitle">Sales by day</h3></div><div id="rangeTotalBadge" class="range-total-badge">Rs. 0</div></div><div class="chart-caption"><p id="rangeChartNote" class="muted">Each bar is one day in your selected interval.</p><span id="rangeHover">Move across a bar to inspect a day.</span></div><canvas id="rangeChart" aria-label="Daily sales chart"></canvas></div>
+        <aside class="panel range-insights"><div class="eyebrow">THE READOUT</div><h3>What stands out</h3><div class="insight-feature"><span>STRONGEST DAY</span><b id="peakDay">?</b><strong id="peakSales">Rs. 0</strong></div><div class="insight-row"><span>Sales per day</span><b id="dailyAverage">Rs. 0</b></div><div class="insight-row"><span>Discounts given</span><b id="sDisc">Rs. 0</b></div><div class="insight-row"><span>Days with sales</span><b id="activeDays">0</b></div><div class="insight-note">Totals include issued bills only. Open orders are not counted.</div></aside>
+      </div>
+      <div class="panel day-breakdown"><div class="panel-title"><div><div class="eyebrow">DAY BY DAY</div><h3>Every service, accounted for</h3></div><div id="rangeSummary" class="muted"></div></div><div id="dailyRows" class="daily-rows"></div></div>
     </section>
   </main>
 </div>
@@ -945,23 +955,34 @@ function countUp(el, target, fmt) {
   requestAnimationFrame(step);
 }
 async function loadDashboard() {
-  const d = await api('/api/dashboard');
-  $('#dashDate').textContent = 'Today, ' + d.date + ' \u00b7 updates automatically';
-  countUp($('#sBills'), d.bills, v => String(Math.round(v)));
-  countUp($('#sSales'), d.sales, money);
-  countUp($('#sDisc'), d.discount, money);
-  countUp($('#sGst'), d.gst, money);
-
-  const maxQ = Math.max(1, ...d.best.map(b => b.qty));
-  $('#bestList').innerHTML = d.best.length ? d.best.map((b, i) => `
-    <div class="best"><div class="b-top"><span>${i + 1}. ${esc(b.name)}</span><span class="muted">${b.qty} sold \u00b7 ${money(b.revenue)}</span></div>
-    <div class="bar"><i style="width:${(b.qty / maxQ) * 100}%"></i></div></div>`).join('') : '<p class="muted">No sales yet.</p>';
-
-  charts = {
-    hour: {labels: d.hourly.map((v, h) => (h % 3 === 0 ? String(h) + 'h' : '')), values: d.hourly},
-    week: {labels: d.week.map(w => new Date(w.date + 'T00:00:00').toLocaleDateString('en-IN', {weekday: 'short'})), values: d.week.map(w => w.total)}
-  };
+  const from=$('#rangeFrom').value, to=$('#rangeTo').value;
+  if(!from||!to){toast('Choose both dates for the report.','bad');return;}
+  if(from>to){toast('The start date must be on or before the end date.','bad');return;}
+  const d=await api('/api/sales-range?from='+encodeURIComponent(from)+'&to='+encodeURIComponent(to));
+  rangeReport=d;
+  countUp($('#sBills'),d.bills,v=>String(Math.round(v)));
+  countUp($('#sSales'),d.sales,money);
+  countUp($('#sAverage'),d.average,money);
+  countUp($('#sGst'),d.gst,money);
+  countUp($('#sDisc'),d.discount,money);
+  const dayCount=d.days.length,active=d.days.filter(x=>x.sales>0).length;
+  const peak=d.days.reduce((best,x)=>x.sales>best.sales?x:best,{date:'',sales:0});
+  const mean=dayCount?d.sales/dayCount:0;
+  const dateLabel=x=>new Date(x+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+  $('#rangeCaption').textContent=dateLabel(d.from)+' ? '+dateLabel(d.to);
+  $('#rangeChartTitle').textContent=dayCount+' day'+(dayCount===1?'':'s')+' of service';
+  $('#rangeTotalBadge').textContent=money(d.sales);
+  $('#rangeChartNote').textContent='Daily sales from '+dateLabel(d.from)+' to '+dateLabel(d.to)+'. Hover a bar for its day.';
+  $('#peakDay').textContent=peak.sales?dateLabel(peak.date):'No sales yet';
+  $('#peakSales').textContent=money(peak.sales);
+  $('#dailyAverage').textContent=money(mean);
+  $('#activeDays').textContent=active+' / '+dayCount;
+  $('#rangeSummary').textContent=dayCount+' calendar days ? '+d.bills+' bills';
+  const max=Math.max(1,...d.days.map(x=>x.sales));
+  const labelEvery=Math.max(1,Math.ceil(dayCount/8));
+  charts={range:{labels:d.days.map((x,i)=>(i%labelEvery===0||i===dayCount-1)?new Date(x.date+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'}):''),values:d.days.map(x=>x.sales)}};
   animateCharts();
+  $('#dailyRows').innerHTML=d.days.slice().reverse().map(x=>`<div class="daily-row"><time datetime="${x.date}">${new Date(x.date+'T00:00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})}</time><span class="daily-bar"><i style="width:${x.sales?Math.max(2,x.sales/max*100):0}%"></i></span><span class="daily-bills">${x.bills} bill${x.bills===1?'':'s'}</span><b>${money(x.sales)}</b></div>`).join('');
 }
 function animateCharts() {
   const start = performance.now();
@@ -974,8 +995,7 @@ function animateCharts() {
 }
 function drawCharts(p) {
   if (!charts) return;
-  drawBars($('#hourChart'), charts.hour.labels, charts.hour.values, p);
-  drawBars($('#weekChart'), charts.week.labels, charts.week.values, p);
+  drawBars($('#rangeChart'), charts.range.labels, charts.range.values, p);
 }
 function drawBars(canvas, labels, values, p) {
   const dpr = window.devicePixelRatio || 1;
@@ -988,6 +1008,7 @@ function drawBars(canvas, labels, values, p) {
   ctx.clearRect(0, 0, w, h);
   const css = getComputedStyle(document.documentElement);
   const brand = css.getPropertyValue('--brand').trim();
+  const brand2 = css.getPropertyValue('--brand2').trim();
   const muted = css.getPropertyValue('--muted').trim();
   const line = css.getPropertyValue('--line').trim();
   const L = 54, R = 10, T = 12, B = 26;
@@ -1011,7 +1032,7 @@ function drawBars(canvas, labels, values, p) {
     const x = L + slot * i + (slot - bw) / 2;
     const y = h - B - bh;
     const g = ctx.createLinearGradient(0, y, 0, h - B);
-    g.addColorStop(0, '#fb923c');
+    g.addColorStop(0, brand2);
     g.addColorStop(1, brand);
     ctx.fillStyle = g;
     ctx.fillRect(x, y, bw, bh);
@@ -1019,6 +1040,35 @@ function drawBars(canvas, labels, values, p) {
     if (labels[i]) ctx.fillText(labels[i], x + bw / 2, h - B + 14);
   });
 }
+let rangeReport=null;
+function rangePreset(kind){
+  const end=new Date(), start=new Date(end);
+  if(kind==='month') start.setDate(1); else start.setDate(start.getDate()-Number(kind)+1);
+  const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  $('#rangeFrom').value=iso(start);$('#rangeTo').value=iso(end);
+  $$('.range-preset').forEach(b=>b.classList.toggle('active',b.dataset.rangePreset===kind));
+  run(loadDashboard());
+}
+$$('.range-preset').forEach(b=>b.addEventListener('click',()=>rangePreset(b.dataset.rangePreset)));
+$('#rangeApply').addEventListener('click',()=>{$$('.range-preset').forEach(b=>b.classList.remove('active'));run(loadDashboard());});
+$('#rangeFrom').addEventListener('change',()=>$$('.range-preset').forEach(b=>b.classList.remove('active')));
+$('#rangeTo').addEventListener('change',()=>$$('.range-preset').forEach(b=>b.classList.remove('active')));
+$('#rangeCsv').addEventListener('click',()=>{
+  if(!rangeReport){toast('Load a date interval first.','bad');return;}
+  const rows=[['Date','Bills','Sales','Discounts','GST'],...rangeReport.days.map(x=>[x.date,x.bills,x.sales.toFixed(2),x.discount.toFixed(2),x.gst.toFixed(2)])];
+  const csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='sales_'+rangeReport.from+'_to_'+rangeReport.to+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+});
+$('#rangeChart').addEventListener('pointermove',e=>{
+  if(!rangeReport||!charts)return;
+  const box=e.currentTarget.getBoundingClientRect(),x=e.clientX-box.left,L=54,R=10;
+  const slot=(box.width-L-R)/rangeReport.days.length;
+  const index=Math.floor((x-L)/slot);
+  if(x<L||index<0||index>=rangeReport.days.length)return;
+  const day=rangeReport.days[index];
+  $('#rangeHover').textContent=new Date(day.date+'T00:00:00').toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})+' ? '+money(day.sales)+' ? '+day.bills+' bill'+(day.bills===1?'':'s');
+});
+$('#rangeChart').addEventListener('pointerleave',()=>{$('#rangeHover').textContent='Move across a bar to inspect a day.';});
 window.addEventListener('resize', () => { if (view === 'dash') drawCharts(1); });
 
 // ---------- start ----------
@@ -1027,6 +1077,9 @@ try { savedTheme = localStorage.getItem('theme') || 'light'; } catch (e) { /* ig
 applyTheme(savedTheme);
 paintSound();
 $('#histDate').value = todayStr();
+const rangeEnd=new Date(); const rangeStart=new Date(rangeEnd); rangeStart.setDate(rangeEnd.getDate()-29);
+const rangeIso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+$('#rangeFrom').value=rangeIso(rangeStart); $('#rangeTo').value=rangeIso(rangeEnd);
 if (session) startApp().catch(() => logout(false));
 })();
 </script>
