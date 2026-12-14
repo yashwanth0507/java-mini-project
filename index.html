@@ -129,6 +129,7 @@ tbody tr.click:hover{background:var(--soft)}
 .d-name{font-weight:700}
 .d-cat{font-size:12px;color:var(--muted)}
 .d-price{margin-top:6px;font-weight:700;color:var(--brand)}
+.dish{overflow:hidden;padding:0;gap:0}.dish-photo{display:block;width:100%;height:112px;object-fit:cover;background:var(--soft)}.dish-copy{display:flex;flex-direction:column;gap:2px;padding:10px 12px 12px}.dish .badge{z-index:1;top:8px;right:8px;box-shadow:0 2px 8px #0003}.menu-thumb{width:68px;height:52px;object-fit:cover;border-radius:10px;vertical-align:middle;background:var(--soft)}.menu-name-cell{display:flex;align-items:center;gap:12px;min-width:180px}.menu-photo-head{width:85px}
 .badge{position:absolute;top:8px;right:8px;background:var(--brand);color:#fff;border-radius:99px;min-width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;padding:0 6px}
 .lines{flex:1;overflow:auto;min-height:120px}
 .line{display:grid;grid-template-columns:1fr auto 86px 28px;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -304,7 +305,7 @@ thead th{font-size:9px;letter-spacing:.1em}td{font-size:12px}.modal{border:1px s
       </div>
       <div class="panel">
         <table>
-          <thead><tr><th>ID</th><th>Name</th><th>Category</th><th class="num">Price</th><th></th></tr></thead>
+          <thead><tr><th>ID</th><th class="menu-photo-head">Photo</th><th>Name</th><th>Category</th><th class="num">Price</th><th></th></tr></thead>
           <tbody id="menuRows"></tbody>
         </table>
       </div>
@@ -512,7 +513,7 @@ function applyTheme(t) {
 }
 $('#themeBtn').addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
 setInterval(() => {
-  $('#clock').textContent = new Date().toLocaleString('en-IN', {weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit'});
+  $('#clock').textContent = new Date().toLocaleString('en-IN', {weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', hour12: true});
 }, 1000);
 
 // ---------- login / logout ----------
@@ -649,7 +650,7 @@ function onLive(d) {
 
 // ---------- activity feed ----------
 function addFeed(msg) {
-  const t = new Date().toLocaleTimeString('en-IN', {hour: '2-digit', minute: '2-digit', second: '2-digit'});
+  const t = new Date().toLocaleTimeString('en-IN', {hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true});
   feed.unshift({t: t, msg: msg});
   if (feed.length > 40) feed.pop();
   renderFeed();
@@ -802,6 +803,21 @@ async function refreshOrder() {
   renderOrder();
   renderPicker();
 }
+function menuImage(item) {
+  const value = (item.name + ' ' + item.category).toLowerCase();
+  const groups = [
+    [/pizza/, ['🍕','#e97745','#a93632','PIZZA']], [/burger|sandwich|wrap|roll/, ['🍔','#d79a4b','#8a4b2e','BURGERS']],
+    [/biryani|rice|pulao|fried rice|thali|curry/, ['🍛','#e7a14c','#a94b32','INDIAN']],
+    [/noodle|pasta|spaghetti|momos|dumpling/, ['🍜','#d56a46','#893d47','NOODLES']],
+    [/cake|dessert|ice cream|brownie|sweet|gulab|pastry/, ['🍰','#d988a2','#8b527c','DESSERT']],
+    [/coffee|tea|juice|drink|shake|soda|water|lassi/, ['🥤','#57a9a0','#316b78','DRINKS']],
+    [/starter|fries|snack|tikka|kebab|wings|soup/, ['🥟','#96a952','#4b795d','STARTERS']]
+  ];
+  const match = groups.find(([pattern]) => pattern.test(value));
+  const [food, start, end, label] = match ? match[1] : ['🍽️','#718d78','#345d55','CHEFS TABLE'];
+  const art = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420"><defs><linearGradient id="b" x2="1" y2="1"><stop stop-color="${start}"/><stop offset="1" stop-color="${end}"/></linearGradient><radialGradient id="p"><stop stop-color="#fffef9"/><stop offset=".86" stop-color="#fffaf0"/><stop offset="1" stop-color="#eadfcd"/></radialGradient><filter id="s" x="-.3" y="-.3" width="1.6" height="1.7"><feDropShadow dy="14" stdDeviation="13" flood-color="#39271b" flood-opacity=".22"/></filter></defs><rect width="640" height="420" rx="32" fill="url(#b)"/><circle cx="62" cy="75" r="110" fill="#fff" opacity=".09"/><circle cx="580" cy="380" r="140" fill="#fff" opacity=".1"/><path d="M0 330Q150 275 300 330T640 320V420H0Z" fill="#fff" opacity=".08"/><g filter="url(#s)"><ellipse cx="320" cy="222" rx="174" ry="150" fill="url(#p)"/><ellipse cx="320" cy="222" rx="146" ry="123" fill="none" stroke="#e6d9c7" stroke-width="3"/></g><text x="320" y="264" text-anchor="middle" font-size="126" font-family="Segoe UI Emoji,Apple Color Emoji,sans-serif">${food}</text><circle cx="112" cy="128" r="5" fill="#fff" opacity=".72"/><circle cx="526" cy="103" r="7" fill="#fff" opacity=".65"/><path d="M116 245l7 15 15 7-15 7-7 15-7-15-15-7 15-7zM512 177l5 11 11 5-11 5-5 11-5-11-11-5 11-5z" fill="#fff" opacity=".65"/><rect x="232" y="356" width="176" height="28" rx="14" fill="#fff" opacity=".2"/><text x="320" y="375" text-anchor="middle" font-size="12" font-family="Segoe UI,sans-serif" font-weight="700" letter-spacing="3" fill="#fff">MISE - ${label}</text></svg>`;
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(art);
+}
 function renderPicker() {
   const q = $('#dishSearch').value.trim().toLowerCase();
   const cats = ['All', ...new Set(menu.map(m => m.category))];
@@ -810,10 +826,11 @@ function renderPicker() {
   order.items.forEach(i => { inOrder[i.id] = i.qty; });
   const list = menu.filter(m => (activeCat === 'All' || m.category === activeCat) && (!q || m.name.toLowerCase().includes(q)));
   $('#dishes').innerHTML = list.length ? list.map(m => `
-    <button class="dish" data-id="${m.id}">
+    <button class="dish" data-id="${m.id}" aria-label="Add ${esc(m.name)} to order">
       ${inOrder[m.id] ? '<span class="badge">' + inOrder[m.id] + '</span>' : ''}
-      <span class="d-name">${esc(m.name)}</span><span class="d-cat">${esc(m.category)}</span>
-      <span class="d-price">${money(m.price)}</span>
+      <img class="dish-photo" src="${menuImage(m)}" alt="${esc(m.name)}" loading="lazy">
+      <span class="dish-copy"><span class="d-name">${esc(m.name)}</span><span class="d-cat">${esc(m.category)}</span>
+      <span class="d-price">${money(m.price)}</span></span>
     </button>`).join('') : '<p class="muted">No dishes found.</p>';
 }
 function renderOrder() {
@@ -901,7 +918,7 @@ $('#dlBtn').addEventListener('click', () => {
 // ---------- menu management ----------
 function renderMenuView() {
   $('#menuRows').innerHTML = menu.map(m => `
-    <tr><td>${m.id}</td><td>${esc(m.name)}</td><td>${esc(m.category)}</td><td class="num">${money(m.price)}</td>
+    <tr><td>${m.id}</td><td><img class="menu-thumb" src="${menuImage(m)}" alt="${esc(m.name)}" loading="lazy"></td><td>${esc(m.name)}</td><td>${esc(m.category)}</td><td class="num">${money(m.price)}</td>
     <td class="act"><button class="btn small" data-act="edit" data-id="${m.id}">Edit</button>
     <button class="btn small danger" data-act="del" data-id="${m.id}">Delete</button></td></tr>`).join('');
 }
