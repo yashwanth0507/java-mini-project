@@ -11,6 +11,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class ReportDAO {
 
@@ -146,6 +147,30 @@ public class ReportDAO {
                 int rank = 1;
                 while (rs.next()) {
                     rows.add(new Object[]{rank++, rs.getString("name"), rs.getInt("qty"), rs.getDouble("revenue")});
+                }
+            }
+        }
+        return rows;
+    }
+
+    // Latest persisted orders, with a bill id and total when the order was completed.
+    public List<Object[]> getRecentActivityRows(int limit) throws SQLException {
+        List<Object[]> rows = new ArrayList<Object[]>();
+        String sql = "SELECT o.order_id, o.table_no, o.order_date, b.bill_id, b.total "
+                + "FROM orders o LEFT JOIN bills b ON b.order_id = o.order_id "
+                + "ORDER BY o.order_date DESC, o.order_id DESC LIMIT ?";
+        DateTimeFormatter timeFormat = DateTimeFormatter.ofPattern("hh:mm a", Locale.ENGLISH);
+        DateTimeFormatter dateFormat = DateTimeFormatter.ofPattern("dd MMM", Locale.ENGLISH);
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, Math.max(1, Math.min(limit, 50)));
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    int billId = rs.getInt("bill_id");
+                    if (rs.wasNull()) billId = 0;
+                    java.time.LocalDateTime orderedAt = rs.getTimestamp("order_date").toLocalDateTime();
+                    rows.add(new Object[]{rs.getInt("order_id"), rs.getInt("table_no"),
+                            orderedAt.format(dateFormat), orderedAt.format(timeFormat), billId, rs.getDouble("total")});
                 }
             }
         }

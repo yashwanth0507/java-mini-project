@@ -8,7 +8,9 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 public class DashboardDAO {
@@ -78,5 +80,50 @@ public class DashboardDAO {
             }
         }
         return result;
+    }
+
+    // Units sold by menu category, counting only completed bills.
+    public List<Object[]> getCategoryUnits(int limit) throws SQLException {
+        List<Object[]> result = new ArrayList<Object[]>();
+        String sql = "SELECT m.category, COALESCE(SUM(oi.quantity),0) AS quantity "
+                + "FROM order_items oi JOIN menu m ON oi.item_id = m.item_id "
+                + "JOIN bills b ON b.order_id = oi.order_id "
+                + "GROUP BY m.category ORDER BY quantity DESC LIMIT ?";
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, Math.max(1, Math.min(limit, 20)));
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    result.add(new Object[]{rs.getString("category"), rs.getInt("quantity")});
+                }
+            }
+        }
+        return result;
+    }
+
+    public List<Object[]> getPopularItems(int limit) throws SQLException {
+        List<Object[]> result = new ArrayList<Object[]>();
+        String sql = "SELECT m.name, COALESCE(SUM(oi.quantity),0) AS quantity "
+                + "FROM order_items oi JOIN menu m ON oi.item_id = m.item_id "
+                + "JOIN bills b ON b.order_id = oi.order_id "
+                + "GROUP BY m.item_id, m.name ORDER BY quantity DESC, m.name LIMIT ?";
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, Math.max(1, Math.min(limit, 20)));
+            try (ResultSet rs = ps.executeQuery()) {
+                int rank = 1;
+                while (rs.next()) result.add(new Object[]{rank++, rs.getString("name"), rs.getInt("quantity")});
+            }
+        }
+        return result;
+    }
+
+    public int getUserCount() throws SQLException {
+        String sql = "SELECT COUNT(*) AS total FROM users";
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            return rs.next() ? rs.getInt("total") : 0;
+        }
     }
 }

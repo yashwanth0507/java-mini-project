@@ -677,12 +677,25 @@ public class WebServer {
                 week.add(new Json.Obj().put("date", e.getKey().toString()).put("total", e.getValue()));
             }
             Json.Arr best = new Json.Arr();
-            for (Object[] r : reportDAO.getBestSellerRows(5)) {
-                best.add(new Json.Obj().put("name", r[1]).put("qty", r[2]).put("revenue", r[3]));
+            for (Object[] r : dashboardDAO.getPopularItems(5)) {
+                best.add(new Json.Obj().put("rank", r[0]).put("name", r[1]).put("qty", r[2]));
+            }
+            Json.Arr categories = new Json.Arr();
+            for (Object[] r : dashboardDAO.getCategoryUnits(6)) {
+                categories.add(new Json.Obj().put("name", r[0]).put("qty", r[1]));
+            }
+            Json.Arr recent = new Json.Arr();
+            for (Object[] r : reportDAO.getRecentActivityRows(8)) {
+                int billId = (Integer) r[4];
+                recent.add(new Json.Obj().put("orderId", r[0]).put("table", r[1])
+                        .put("date", r[2]).put("time", r[3]).put("billId", billId)
+                        .put("status", billId > 0 ? "Billed" : "Open order").put("total", r[5]));
             }
             sendJson(out, 200, new Json.Obj().put("date", today.toString())
                     .put("bills", (int) s[0]).put("sales", s[1]).put("discount", s[2]).put("gst", s[3])
-                    .put("hourly", hourly).put("week", week).put("best", best));
+                    .put("hourly", hourly).put("week", week).put("best", best)
+                    .put("categories", categories).put("recent", recent)
+                    .put("teamAccounts", dashboardDAO.getUserCount()));
             return false;
         }
 
