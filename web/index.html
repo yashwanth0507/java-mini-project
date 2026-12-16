@@ -236,6 +236,19 @@ thead th{font-size:9px;letter-spacing:.1em}td{font-size:12px}.modal{border:1px s
 
 /* Clear feedback while Render and live service data wake up */
 #loginForm .btn.loading{display:flex;align-items:center;justify-content:center;gap:10px}#loginForm .btn.loading:before{content:"";width:14px;height:14px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:loginSpin .75s linear infinite}@keyframes loginSpin{to{transform:rotate(360deg)}}.table-loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-height:220px;color:var(--muted);background:linear-gradient(100deg,transparent 25%,rgba(120,150,130,.06) 48%,transparent 70%);background-size:220% 100%;animation:roomShimmer 1.7s ease-in-out infinite}.table-loading b{font:500 17px Georgia,serif;color:var(--text)}.table-loading small{font-size:10px}.load-orbit{width:32px;height:32px;border:1px solid var(--line);border-top-color:var(--brand);border-radius:50%;animation:loginSpin .9s linear infinite}.kitchen-loading{position:relative;grid-column:1/-1;min-height:280px}.tables.map-view .table-loading{position:absolute;min-height:0;background:none;animation:none}.tables.cards-view .table-loading{position:relative;min-height:220px}@keyframes roomShimmer{to{background-position:-220% 0}}
+
+/* Motion and live workspace ambience */
+main{background-image:radial-gradient(560px circle at var(--glow-x,50%) var(--glow-y,18%),color-mix(in srgb,var(--brand) 6%,transparent),transparent 72%);background-attachment:local;transition:background-color .25s ease}
+.view:not([hidden]){animation:viewArrive .38s cubic-bezier(.2,.72,.24,1) both}
+@keyframes viewArrive{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.dish{animation:menuCardArrive .34s cubic-bezier(.2,.72,.24,1) both;animation-delay:calc(var(--dish-index,0)*35ms);transform-origin:center bottom}
+@keyframes menuCardArrive{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.dish-photo{transition:transform .45s cubic-bezier(.2,.72,.24,1),filter .3s ease}.dish:hover .dish-photo{transform:scale(1.07);filter:saturate(1.08)}
+.circuit-live,.pulse-mark,.activity-dot{animation:liveBreathe 2.2s ease-in-out infinite}
+@keyframes liveBreathe{0%,100%{opacity:.68;filter:brightness(1)}50%{opacity:1;filter:brightness(1.28)}}
+.btn,.nav,.chip-btn,.view-mode,.circuit-stage{transition:transform .18s ease,background-color .2s ease,border-color .2s ease,box-shadow .2s ease,color .2s ease}
+.btn:active,.chip-btn:active,.view-mode:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){main{background-image:none}.view:not([hidden]),.dish{animation:none!important}}
 </style>
 </head>
 <body>
@@ -512,6 +525,18 @@ function applyTheme(t) {
   if (view === 'dash' && charts) drawCharts(1);
 }
 $('#themeBtn').addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  $('main').addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch') return;
+    const box = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--glow-x', ((e.clientX - box.left) / box.width * 100) + '%');
+    e.currentTarget.style.setProperty('--glow-y', ((e.clientY - box.top) / box.height * 100) + '%');
+  });
+  $('main').addEventListener('pointerleave', e => {
+    e.currentTarget.style.setProperty('--glow-x', '50%');
+    e.currentTarget.style.setProperty('--glow-y', '18%');
+  });
+}
 setInterval(() => {
   $('#clock').textContent = new Date().toLocaleString('en-IN', {weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', hour12: true});
 }, 1000);
@@ -825,8 +850,8 @@ function renderPicker() {
   const inOrder = {};
   order.items.forEach(i => { inOrder[i.id] = i.qty; });
   const list = menu.filter(m => (activeCat === 'All' || m.category === activeCat) && (!q || m.name.toLowerCase().includes(q)));
-  $('#dishes').innerHTML = list.length ? list.map(m => `
-    <button class="dish" data-id="${m.id}" aria-label="Add ${esc(m.name)} to order">
+  $('#dishes').innerHTML = list.length ? list.map((m, i) => `
+    <button class="dish" data-id="${m.id}" style="--dish-index:${i}" aria-label="Add ${esc(m.name)} to order">
       ${inOrder[m.id] ? '<span class="badge">' + inOrder[m.id] + '</span>' : ''}
       <img class="dish-photo" src="${menuImage(m)}" alt="${esc(m.name)}" loading="lazy">
       <span class="dish-copy"><span class="d-name">${esc(m.name)}</span><span class="d-cat">${esc(m.category)}</span>
